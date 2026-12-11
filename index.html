@@ -27,11 +27,19 @@
   <p id="result"></p>
 
 <script>
-  // 任务3：如果人数填 0 或空着，下面会算出什么？想想该怎么提醒用户
   document.getElementById('calc').onclick = function () {
     var usd = parseFloat(document.getElementById('usd').value);
     var rate = parseFloat(document.getElementById('rate').value);
     var people = parseInt(document.getElementById('people').value, 10);
+    // 先检查再算：人数小于 1（或没填）就提醒，别除以 0 算出 Infinity
+    if (!(people >= 1)) {
+      document.getElementById('result').textContent = '人数至少填 1 哦';
+      return;
+    }
+    if (!(usd >= 0) || !(rate > 0)) {
+      document.getElementById('result').textContent = '金额和汇率也要填好哦';
+      return;
+    }
     var totalBs = usd * rate;
     var eachUsd = usd / people;
     var eachBs = totalBs / people;
