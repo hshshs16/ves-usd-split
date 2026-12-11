@@ -126,6 +126,15 @@
   </div>
   <p id="result"></p>
   <button class="ghost" id="save">＋ 把这笔记进记账本</button>
+  <button class="ghost" id="copyMsg">📋 复制催款消息（西班牙语）</button>
+  <details style="margin-top:14px">
+    <summary style="font-size:13px;color:#93a0bd;cursor:pointer" id="datosTitle">我的 Pago Móvil datos（填一次，催款消息自动带上）</summary>
+    <div class="pay-form">
+      <input id="myBank" type="text" placeholder="银行，如 Banesco">
+      <input id="myPhone" type="tel" placeholder="手机号 04xx">
+      <input id="myCedula" type="text" placeholder="Cédula，如 V-12345678" style="grid-column:1/-1">
+    </div>
+  </details>
   </section>
 
   <section class="page" id="pageLedger">
@@ -184,7 +193,35 @@
   document.getElementById('langBtn').onclick = function () {
     lang = lang === 'es' ? 'zh' : 'es';
     localStorage.setItem('ves-usd-split-lang', lang);
-    applyLang();
+  
+  // ===== 一键复制催款消息 =====
+  ['myBank','myPhone','myCedula'].forEach(function (id) {
+    var el = document.getElementById(id);
+    el.value = localStorage.getItem('ves-usd-split-' + id) || '';
+    el.oninput = function () { localStorage.setItem('ves-usd-split-' + id, el.value.trim()); };
+  });
+  document.getElementById('copyMsg').onclick = function () {
+    var c = lastCalc || collection;
+    if (!c) { document.getElementById('result').textContent = '先算一笔，再复制催款消息哦'; return; }
+    var msg = 'Hola! Somos ' + c.people + ', el total fue ' + c.totalBs.toFixed(2) +
+      ' Bs, así que cada uno debe ' + c.eachBs.toFixed(2) + ' Bs. Me hacen Pago Móvil porfa 🙏';
+    var bank = document.getElementById('myBank').value.trim();
+    var phone = document.getElementById('myPhone').value.trim();
+    var ced = document.getElementById('myCedula').value.trim();
+    if (bank || phone || ced) {
+      msg += '\nMis datos: ' + [bank, phone, ced].filter(Boolean).join(' · ');
+    }
+    function done() {
+      var b = document.getElementById('copyMsg');
+      b.textContent = '✓ 已复制，去粘贴发送吧';
+      setTimeout(function () { b.textContent = '📋 复制催款消息（西班牙语）'; }, 2000);
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(msg).then(done).catch(function () { prompt('复制这段消息：', msg); });
+    } else { prompt('复制这段消息：', msg); }
+  };
+
+  applyLang();
   };
 
   // ===== 两个页面切换 =====
@@ -385,6 +422,34 @@
   };
   document.getElementById('wipe').onclick = function () {
     if (confirm('确定把记账本全部清空吗？')) { storeLedger([]); renderLedger(); }
+  };
+
+
+  // ===== 一键复制催款消息 =====
+  ['myBank','myPhone','myCedula'].forEach(function (id) {
+    var el = document.getElementById(id);
+    el.value = localStorage.getItem('ves-usd-split-' + id) || '';
+    el.oninput = function () { localStorage.setItem('ves-usd-split-' + id, el.value.trim()); };
+  });
+  document.getElementById('copyMsg').onclick = function () {
+    var c = lastCalc || collection;
+    if (!c) { document.getElementById('result').textContent = '先算一笔，再复制催款消息哦'; return; }
+    var msg = 'Hola! Somos ' + c.people + ', el total fue ' + c.totalBs.toFixed(2) +
+      ' Bs, así que cada uno debe ' + c.eachBs.toFixed(2) + ' Bs. Me hacen Pago Móvil porfa 🙏';
+    var bank = document.getElementById('myBank').value.trim();
+    var phone = document.getElementById('myPhone').value.trim();
+    var ced = document.getElementById('myCedula').value.trim();
+    if (bank || phone || ced) {
+      msg += '\nMis datos: ' + [bank, phone, ced].filter(Boolean).join(' · ');
+    }
+    function done() {
+      var b = document.getElementById('copyMsg');
+      b.textContent = '✓ 已复制，去粘贴发送吧';
+      setTimeout(function () { b.textContent = '📋 复制催款消息（西班牙语）'; }, 2000);
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(msg).then(done).catch(function () { prompt('复制这段消息：', msg); });
+    } else { prompt('复制这段消息：', msg); }
   };
 
   applyLang();
