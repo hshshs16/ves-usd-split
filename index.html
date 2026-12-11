@@ -325,11 +325,12 @@
 
   document.getElementById('calc').onclick = function () {
     var raw = document.getElementById('usd').value.replace(/,/g, '.').replace(/x/gi, '*');
-    var amt = /^[0-9.+\-*/() ]+$/.test(raw) ? Function('"use strict";return (' + raw + ')')() : NaN;
+    var amt = NaN;
+    try { if (/^[0-9.+\-*/() ]+$/.test(raw)) amt = Function('"use strict";return (' + raw + ')')(); } catch (e) {}
     var rate = parseFloat(document.getElementById('rate').value);
     var people = parseInt(document.getElementById('people').value, 10);
     if (!(people >= 1)) { warn(STR[lang].warnPeople); return; }
-    if (!(amt >= 0) || !(rate > 0)) { warn(STR[lang].warnAmt); return; }
+    if (!(amt >= 0) || !isFinite(amt) || !(rate > 0)) { warn(STR[lang].warnAmt); return; }
     // 方向：填美元就乘汇率得 Bs；填 Bs 就除以汇率反算美元
     var usd = dir === 'usd' ? amt : amt / rate;
     var totalBs = dir === 'usd' ? amt * rate : amt;
