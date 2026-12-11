@@ -95,7 +95,8 @@
     <input id="rate" type="number" min="0" step="0.01" inputmode="decimal" placeholder="正在自动获取…">
   </label>
   <div class="chips">
-    <button class="chip on" data-src="bcv_usd">BCV 官方</button>
+    <button class="chip on" data-src="bcv_usd">BCV $</button>
+    <button class="chip" data-src="bcv_eur">BCV €</button>
     <button class="chip" data-src="paralelo">Paralelo</button>
     <button class="chip" data-src="promedio">Promedio</button>
   </div>
@@ -133,6 +134,7 @@
   // 备用汇率（2026-12-11 查的）：自动获取失败时先用这个，不至于空着
   var rates = {
     bcv_usd:  { name: 'Dólar BCV',      rate: 939.3233,  date: '2026-12-11' },
+    bcv_eur:  { name: 'Euro BCV',       rate: 1014.0371, date: '2026-12-11' },
     paralelo: { name: 'Dólar paralelo', rate: 1092.2809, date: '2026-12-11' },
     promedio: { name: 'Dólar promedio', rate: 1015.1242, date: '2026-12-11' }
   };
@@ -156,8 +158,9 @@
     var r = rates[rateSrc];
     if (r) {
       document.getElementById('rate').value = r.rate;
+      var sym = rateSrc === 'bcv_eur' ? '€' : '$';
       document.getElementById('rateNote').innerHTML =
-        '已自动填入 ' + r.name + '：1 $ = ' + r.rate + ' Bs（' + (r.date || '今天') +
+        '已自动填入 ' + r.name + '：1 ' + sym + ' = ' + r.rate + ' Bs（' + (r.date || '今天') +
         '）· 来源 <a href="https://tasabcvhoy.com/" target="_blank" rel="noopener">Tasa BCV Hoy</a>，也可以自己改';
     }
   }
