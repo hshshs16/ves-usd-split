@@ -10,205 +10,277 @@
   * { box-sizing: border-box; margin: 0; padding: 0; }
   body {
     font-family: "Noto Sans SC", system-ui, -apple-system, sans-serif;
-    min-height: 100vh;
-    display: flex; align-items: flex-start; justify-content: center;
+    min-height: 100vh; display: flex; align-items: flex-start; justify-content: center;
     padding: 24px 16px 40px;
-    background: radial-gradient(120% 90% at 50% 0%, #134e4a 0%, #0b1220 60%);
-    color: #e6f4f1;
+    background: radial-gradient(120% 90% at 50% 0%, #1e2a52 0%, #0a0e1a 62%);
+    color: #eef1f8;
   }
   .card {
-    width: 100%; max-width: 420px;
-    background: #10201d;
-    border: 1px solid rgba(45, 212, 191, .25);
-    border-radius: 20px;
-    padding: 28px 24px;
-    box-shadow: 0 24px 60px rgba(0, 0, 0, .55);
+    width: 100%; max-width: 440px; background: #141a2e;
+    border: 1px solid rgba(251,191,36,.28); border-radius: 20px;
+    padding: 28px 24px; box-shadow: 0 24px 60px rgba(0,0,0,.55);
   }
-  h1 { font-size: 22px; font-weight: 900; letter-spacing: .3px; }
-  h1 .accent { color: #2dd4bf; }
-  .sub { margin-top: 6px; font-size: 13px; color: #8fb8b0; }
-  label { display: block; margin-top: 18px; font-size: 13px; font-weight: 700; color: #b7d8d1; }
+  h1 { font-size: 22px; font-weight: 900; }
+  h1 .accent { color: #fbbf24; }
+  .sub { margin-top: 6px; font-size: 13px; color: #93a0bd; }
+  label { display: block; margin-top: 18px; font-size: 13px; font-weight: 700; color: #c3cbdf; }
   input {
-    margin-top: 6px; width: 100%;
-    font: inherit; font-size: 18px; padding: 12px 14px;
-    border: 1.5px solid #1f3a35; border-radius: 12px;
-    background: #0b1715; color: #e6f4f1; outline: none;
-    transition: border-color .15s;
+    margin-top: 6px; width: 100%; font: inherit; font-size: 18px;
+    padding: 12px 14px; border: 1.5px solid #26304d; border-radius: 12px;
+    background: #0d1222; color: #eef1f8; outline: none; transition: border-color .15s;
   }
-  input:focus { border-color: #2dd4bf; }
-  input::placeholder { color: #55756e; }
+  input:focus { border-color: #fbbf24; }
+  input::placeholder { color: #5b6884; }
+  .chips { display: flex; gap: 8px; margin-top: 10px; flex-wrap: wrap; }
+  .chip {
+    flex: 1; min-width: 92px; font-size: 13px; font-weight: 700; padding: 9px 6px;
+    background: #0d1222; color: #93a0bd; border: 1.5px solid #26304d; border-radius: 999px; cursor: pointer;
+  }
+  .chip.on { background: rgba(251,191,36,.15); color: #fcd34d; border-color: #fbbf24; }
+  .rate-note { margin-top: 8px; font-size: 12px; color: #5b6884; }
+  .rate-note a { color: #93a0bd; }
   .row { display: flex; gap: 10px; margin-top: 22px; }
-  button {
-    flex: 1; font: inherit; font-size: 17px; font-weight: 700;
-    padding: 13px 0; border: 0; border-radius: 12px; cursor: pointer;
-    transition: transform .08s, opacity .15s;
-  }
+  button { flex: 1; font: inherit; font-size: 17px; font-weight: 700; padding: 13px 0;
+    border: 0; border-radius: 12px; cursor: pointer; transition: transform .08s, opacity .15s; }
   button:active { transform: scale(.97); }
-  #calc { background: #14b8a6; color: #04211c; }
-  #calc:hover { opacity: .92; }
-  #clear { flex: 0 0 84px; background: #1a2f2b; color: #b7d8d1; }
+  #calc { background: #f59e0b; color: #231300; }
+  #clear { flex: 0 0 84px; background: #1e2742; color: #c3cbdf; }
   #result {
-    margin-top: 20px; padding: 16px;
-    background: rgba(45, 212, 191, .12);
-    border: 1px solid rgba(45, 212, 191, .3);
-    border-radius: 12px;
-    font-size: 18px; font-weight: 700; color: #99f6e4;
-    text-align: center; min-height: 56px;
+    margin-top: 20px; padding: 16px; background: rgba(251,191,36,.1);
+    border: 1px solid rgba(251,191,36,.35); border-radius: 12px;
+    font-size: 18px; font-weight: 700; color: #fde68a; text-align: center; min-height: 56px;
     display: flex; align-items: center; justify-content: center;
   }
-  #result:empty::before { content: "结果会显示在这里"; font-size: 14px; font-weight: 400; color: #55756e; }
-  #save {
-    width: 100%; margin-top: 12px;
-    background: transparent; color: #2dd4bf;
-    border: 1.5px dashed rgba(45, 212, 191, .5);
-    font-size: 15px; padding: 11px 0;
-  }
-  .ledger-head {
-    display: flex; justify-content: space-between; align-items: baseline;
-    margin-top: 28px; padding-top: 20px;
-    border-top: 1px solid #1f3a35;
-  }
-  .ledger-head h2 { font-size: 16px; font-weight: 900; }
-  #wipe { flex: none; background: none; color: #8fb8b0; font-size: 13px; font-weight: 400; padding: 4px 0; }
-  #total { margin-top: 8px; font-size: 13px; color: #8fb8b0; }
-  #total b { color: #99f6e4; }
-  ul { list-style: none; margin-top: 12px; }
-  li {
-    display: flex; justify-content: space-between; align-items: center; gap: 10px;
-    padding: 12px 14px; margin-top: 8px;
-    background: #0b1715; border: 1px solid #1a2f2b; border-radius: 12px;
-    font-size: 14px;
-  }
-  li .meta { color: #8fb8b0; font-size: 12px; margin-top: 2px; }
-  li .amt { font-weight: 700; color: #99f6e4; white-space: nowrap; }
-  li .del { flex: none; background: none; color: #55756e; font-size: 16px; padding: 4px 2px; }
-  .empty { margin-top: 14px; font-size: 13px; color: #55756e; text-align: center; }
+  #result:empty::before { content: "结果会显示在这里"; font-size: 14px; font-weight: 400; color: #5b6884; }
+  .ghost { width: 100%; margin-top: 12px; background: transparent; color: #fbbf24;
+    border: 1.5px dashed rgba(251,191,36,.5); font-size: 15px; padding: 11px 0; }
+  .sec-head { display: flex; justify-content: space-between; align-items: baseline;
+    margin-top: 28px; padding-top: 20px; border-top: 1px solid #26304d; }
+  .sec-head h2 { font-size: 16px; font-weight: 900; }
+  .mini { flex: none; background: none; color: #93a0bd; font-size: 13px; font-weight: 400; padding: 4px 0; }
+  .pay-form { display: flex; gap: 8px; margin-top: 14px; }
+  .pay-form input { margin-top: 0; font-size: 15px; padding: 11px 12px; }
+  #payName { flex: 1.1; } #payAmt { flex: 1; }
+  #payAdd { flex: 0 0 76px; font-size: 15px; background: #f59e0b; color: #231300; }
+  .bar { height: 10px; margin-top: 16px; background: #0d1222; border-radius: 999px; overflow: hidden; }
+  .bar i { display: block; height: 100%; width: 0; background: linear-gradient(90deg,#f59e0b,#fbbf24); transition: width .3s; }
+  #paySummary { margin-top: 10px; font-size: 13px; color: #93a0bd; line-height: 1.7; }
+  #paySummary b { color: #fde68a; }
+  ul { list-style: none; margin-top: 10px; }
+  li { display: flex; justify-content: space-between; align-items: center; gap: 10px;
+    padding: 12px 14px; margin-top: 8px; background: #0d1222;
+    border: 1px solid #1e2742; border-radius: 12px; font-size: 14px; }
+  li .meta { color: #93a0bd; font-size: 12px; margin-top: 2px; }
+  li .ok { color: #4ade80; } li .short { color: #f87171; } li .over { color: #fcd34d; }
+  li .amt { font-weight: 700; color: #fde68a; white-space: nowrap; }
+  li .del { flex: none; background: none; color: #5b6884; font-size: 16px; padding: 4px 2px; }
+  .empty { margin-top: 14px; font-size: 13px; color: #5b6884; text-align: center; }
+  #total { margin-top: 8px; font-size: 13px; color: #93a0bd; }
+  #total b { color: #fde68a; }
 </style>
 </head>
 <body>
-  <main class="card">
-    <h1>VES/USD 换算 <span class="accent">+ AA 分账</span></h1>
-    <p class="sub">填金额、汇率和人数，一键算每人多少</p>
+<main class="card">
+  <h1>VES/USD 换算 <span class="accent">+ AA 分账</span></h1>
+  <p class="sub">汇率自动填，算完还能记谁 Pago Móvil 转了多少</p>
 
-    <label>总金额（美元 $）
-      <input id="usd" type="number" min="0" step="0.01" inputmode="decimal" placeholder="例如 20">
-    </label>
-    <label>汇率（1 美元 = 多少 Bs）
-      <input id="rate" type="number" min="0" step="0.01" inputmode="decimal" placeholder="填今天的汇率">
-    </label>
-    <label>几个人分
-      <input id="people" type="number" min="1" step="1" inputmode="numeric" placeholder="例如 4">
-    </label>
+  <label>总金额（美元 $）
+    <input id="usd" type="number" min="0" step="0.01" inputmode="decimal" placeholder="例如 20">
+  </label>
+  <label>汇率（1 美元 = 多少 Bs）
+    <input id="rate" type="number" min="0" step="0.01" inputmode="decimal" placeholder="正在自动获取…">
+  </label>
+  <div class="chips">
+    <button class="chip on" data-src="bcv_usd">BCV 官方</button>
+    <button class="chip" data-src="paralelo">Paralelo</button>
+    <button class="chip" data-src="promedio">Promedio</button>
+  </div>
+  <p class="rate-note" id="rateNote">汇率来源：<a href="https://tasabcvhoy.com/" target="_blank" rel="noopener">Tasa BCV Hoy</a>，也可以自己改</p>
 
-    <div class="row">
-      <button id="calc">算一下</button>
-      <button id="clear">清空</button>
-    </div>
-    <p id="result"></p>
-    <button id="save">＋ 把这笔记下来</button>
+  <label>几个人分
+    <input id="people" type="number" min="1" step="1" inputmode="numeric" placeholder="例如 4">
+  </label>
 
-    <div class="ledger-head">
-      <h2>记账本</h2>
-      <button id="wipe">全部清空</button>
-    </div>
-    <p id="total"></p>
-    <ul id="list"></ul>
-    <p class="empty" id="empty">还没有记录，算完一笔点上面记下来</p>
-  </main>
+  <div class="row">
+    <button id="calc">算一下</button>
+    <button id="clear">清空</button>
+  </div>
+  <p id="result"></p>
+  <button class="ghost" id="save">＋ 把这笔记进记账本</button>
+
+  <div class="sec-head"><h2>Pago Móvil 收款</h2><button class="mini" id="payWipe">重置收款</button></div>
+  <div class="pay-form">
+    <input id="payName" type="text" placeholder="谁转的">
+    <input id="payAmt" type="number" min="0" step="0.01" inputmode="decimal" placeholder="转了多少 Bs">
+    <button id="payAdd">记上</button>
+  </div>
+  <div class="bar"><i id="payBar"></i></div>
+  <p id="paySummary">先算一笔，这里会显示收了多少、还差多少</p>
+  <ul id="payList"></ul>
+
+  <div class="sec-head"><h2>记账本</h2><button class="mini" id="wipe">全部清空</button></div>
+  <p id="total"></p>
+  <ul id="list"></ul>
+  <p class="empty" id="empty">还没有记录</p>
+</main>
 
 <script>
-  var lastCalc = null; // 最近一次算出的结果，记账时用
+  var lastCalc = null;
+  var rates = {};       // 自动汇率：bcv_usd / paralelo / promedio
+  var rateSrc = 'bcv_usd';
 
-  // 清空按钮：把三个输入框和结果都清掉
+  // ===== 自动汇率 =====
+  function applyRate() {
+    var r = rates[rateSrc];
+    if (r) {
+      document.getElementById('rate').value = r.rate;
+      document.getElementById('rateNote').innerHTML =
+        '已自动填入 ' + r.name + '：1 $ = ' + r.rate + ' Bs（' + (r.date || '今天') +
+        '）· 来源 <a href="https://tasabcvhoy.com/" target="_blank" rel="noopener">Tasa BCV Hoy</a>，也可以自己改';
+    }
+  }
+  fetch('https://tasabcvhoy.com/wp-json/tasa/v1/latest')
+    .then(function (res) { return res.json(); })
+    .then(function (d) { rates = d.rates || {}; applyRate(); })
+    .catch(function () {
+      document.getElementById('rate').placeholder = '自动获取失败，手动填汇率';
+    });
+  document.querySelectorAll('.chip').forEach(function (chip) {
+    chip.onclick = function () {
+      document.querySelectorAll('.chip').forEach(function (c) { c.classList.remove('on'); });
+      chip.classList.add('on');
+      rateSrc = chip.dataset.src;
+      applyRate();
+    };
+  });
+
+  // ===== 计算 =====
   document.getElementById('clear').onclick = function () {
-    document.getElementById('usd').value = '';
-    document.getElementById('rate').value = '';
-    document.getElementById('people').value = '';
+    ['usd','rate','people'].forEach(function (id) { document.getElementById(id).value = ''; });
     document.getElementById('result').textContent = '';
-    lastCalc = null;
+    lastCalc = null; renderPay();
   };
 
   document.getElementById('calc').onclick = function () {
     var usd = parseFloat(document.getElementById('usd').value);
     var rate = parseFloat(document.getElementById('rate').value);
     var people = parseInt(document.getElementById('people').value, 10);
-    // 先检查再算：人数小于 1（或没填）就提醒，别除以 0 算出 Infinity
-    if (!(people >= 1)) {
-      document.getElementById('result').textContent = '人数至少填 1 哦';
-      lastCalc = null;
-      return;
-    }
-    if (!(usd >= 0) || !(rate > 0)) {
-      document.getElementById('result').textContent = '金额和汇率也要填好哦';
-      lastCalc = null;
-      return;
-    }
-    var totalBs = usd * rate;
-    var eachUsd = usd / people;
-    var eachBs = totalBs / people;
+    if (!(people >= 1)) { warn('人数至少填 1 哦'); return; }
+    if (!(usd >= 0) || !(rate > 0)) { warn('金额和汇率也要填好哦'); return; }
+    var totalBs = usd * rate, eachUsd = usd / people, eachBs = totalBs / people;
     document.getElementById('result').textContent =
       '总共 ' + totalBs.toFixed(2) + ' Bs，每人 ' +
       eachUsd.toFixed(2) + ' $（' + eachBs.toFixed(2) + ' Bs）';
     lastCalc = { usd: usd, rate: rate, people: people, totalBs: totalBs, eachBs: eachBs };
+    localStorage.setItem('ves-usd-split-lastcalc', JSON.stringify(lastCalc));
+    renderPay();
+  };
+  function warn(msg) {
+    document.getElementById('result').textContent = msg;
+    lastCalc = null; renderPay();
+  }
+  try { lastCalc = JSON.parse(localStorage.getItem('ves-usd-split-lastcalc')); } catch (e) {}
+
+  // ===== Pago Móvil 收款 =====
+  var PAY_KEY = 'ves-usd-split-payments';
+  function loadPay() { try { return JSON.parse(localStorage.getItem(PAY_KEY)) || []; } catch (e) { return []; } }
+  function storePay(rows) { localStorage.setItem(PAY_KEY, JSON.stringify(rows)); }
+
+  function renderPay() {
+    var rows = loadPay();
+    var list = document.getElementById('payList');
+    list.innerHTML = '';
+    var paid = 0;
+    rows.forEach(function (r, i) {
+      paid += r.amt;
+      var status = '';
+      if (lastCalc) {
+        var diff = r.amt - lastCalc.eachBs;
+        if (Math.abs(diff) < 0.01) status = '<span class="ok">已付清 ✓</span>';
+        else if (diff < 0) status = '<span class="short">还差 ' + Math.abs(diff).toFixed(2) + ' Bs</span>';
+        else status = '<span class="over">多付了 ' + diff.toFixed(2) + ' Bs</span>';
+      }
+      var li = document.createElement('li');
+      li.innerHTML = '<div><div>' + r.name + '</div><div class="meta">' + r.date + ' ' + status + '</div></div>' +
+        '<div class="amt">' + r.amt.toFixed(2) + ' Bs</div>';
+      var del = document.createElement('button');
+      del.className = 'del'; del.textContent = '✕';
+      del.onclick = function () { var cur = loadPay(); cur.splice(i, 1); storePay(cur); renderPay(); };
+      li.appendChild(del); list.appendChild(li);
+    });
+    var bar = document.getElementById('payBar'), sum = document.getElementById('paySummary');
+    if (!lastCalc) {
+      bar.style.width = '0';
+      sum.textContent = rows.length
+        ? '已记 ' + rows.length + ' 笔转账，共 ' + paid.toFixed(2) + ' Bs（先算一笔才能看还差多少）'
+        : '先算一笔，这里会显示收了多少、还差多少';
+      return;
+    }
+    var left = lastCalc.totalBs - paid;
+    bar.style.width = Math.min(100, paid / lastCalc.totalBs * 100) + '%';
+    sum.innerHTML =
+      '应收 <b>' + lastCalc.totalBs.toFixed(2) + ' Bs</b>（每人 ' + lastCalc.eachBs.toFixed(2) + ' Bs）<br>' +
+      '已收 <b>' + paid.toFixed(2) + ' Bs</b>，' + rows.length + ' 笔转账 / 共 ' + lastCalc.people + ' 人<br>' +
+      (left > 0.005 ? '还差 <b>' + left.toFixed(2) + ' Bs</b>'
+        : left < -0.005 ? '多收了 <b>' + Math.abs(left).toFixed(2) + ' Bs</b>'
+        : '<b>收齐了 ✓</b>');
+  }
+
+  document.getElementById('payAdd').onclick = function () {
+    var name = document.getElementById('payName').value.trim() || '没写名字';
+    var amt = parseFloat(document.getElementById('payAmt').value);
+    if (!(amt > 0)) { alert('转账金额要填好哦'); return; }
+    var now = new Date();
+    var date = (now.getMonth() + 1) + '月' + now.getDate() + '日 ' +
+      String(now.getHours()).padStart(2, '0') + ':' + String(now.getMinutes()).padStart(2, '0');
+    var rows = loadPay();
+    rows.unshift({ name: name, amt: amt, date: date });
+    storePay(rows);
+    document.getElementById('payName').value = '';
+    document.getElementById('payAmt').value = '';
+    renderPay();
+  };
+  document.getElementById('payWipe').onclick = function () {
+    if (confirm('重置收款记录吗？')) { storePay([]); renderPay(); }
   };
 
-  // ===== 记账本：存在浏览器 localStorage 里，关掉页面也不会丢 =====
+  // ===== 记账本 =====
   var KEY = 'ves-usd-split-ledger';
-
-  function loadLedger() {
-    try { return JSON.parse(localStorage.getItem(KEY)) || []; }
-    catch (e) { return []; }
-  }
-  function storeLedger(rows) {
-    localStorage.setItem(KEY, JSON.stringify(rows));
-  }
+  function loadLedger() { try { return JSON.parse(localStorage.getItem(KEY)) || []; } catch (e) { return []; } }
+  function storeLedger(rows) { localStorage.setItem(KEY, JSON.stringify(rows)); }
   function renderLedger() {
-    var rows = loadLedger();
-    var list = document.getElementById('list');
+    var rows = loadLedger(), list = document.getElementById('list');
     list.innerHTML = '';
     var sumUsd = 0, sumBs = 0;
     rows.forEach(function (r, i) {
       sumUsd += r.usd; sumBs += r.totalBs;
       var li = document.createElement('li');
-      li.innerHTML =
-        '<div><div>' + r.usd.toFixed(2) + ' $ ÷ ' + r.people + ' 人</div>' +
+      li.innerHTML = '<div><div>' + r.usd.toFixed(2) + ' $ ÷ ' + r.people + ' 人</div>' +
         '<div class="meta">' + r.date + ' · 汇率 ' + r.rate + ' · 每人 ' + r.eachBs.toFixed(2) + ' Bs</div></div>' +
         '<div class="amt">' + r.totalBs.toFixed(2) + ' Bs</div>';
       var del = document.createElement('button');
-      del.className = 'del'; del.textContent = '✕'; del.title = '删掉这笔';
-      del.onclick = function () {
-        var cur = loadLedger(); cur.splice(i, 1); storeLedger(cur); renderLedger();
-      };
-      li.appendChild(del);
-      list.appendChild(li);
+      del.className = 'del'; del.textContent = '✕';
+      del.onclick = function () { var cur = loadLedger(); cur.splice(i, 1); storeLedger(cur); renderLedger(); };
+      li.appendChild(del); list.appendChild(li);
     });
     document.getElementById('empty').style.display = rows.length ? 'none' : 'block';
     document.getElementById('total').innerHTML = rows.length
-      ? '共 <b>' + rows.length + '</b> 笔，合计 <b>' + sumUsd.toFixed(2) + ' $</b>（<b>' + sumBs.toFixed(2) + ' Bs</b>）'
-      : '';
+      ? '共 <b>' + rows.length + '</b> 笔，合计 <b>' + sumUsd.toFixed(2) + ' $</b>（<b>' + sumBs.toFixed(2) + ' Bs</b>）' : '';
   }
-
   document.getElementById('save').onclick = function () {
-    if (!lastCalc) {
-      document.getElementById('result').textContent = '先算一笔，再记下来哦';
-      return;
-    }
+    if (!lastCalc) { document.getElementById('result').textContent = '先算一笔，再记下来哦'; return; }
     var now = new Date();
     var date = (now.getMonth() + 1) + '月' + now.getDate() + '日 ' +
       String(now.getHours()).padStart(2, '0') + ':' + String(now.getMinutes()).padStart(2, '0');
     var rows = loadLedger();
     rows.unshift(Object.assign({ date: date }, lastCalc));
-    storeLedger(rows);
-    renderLedger();
+    storeLedger(rows); renderLedger();
   };
-
   document.getElementById('wipe').onclick = function () {
-    if (confirm('确定把记账本全部清空吗？')) {
-      storeLedger([]);
-      renderLedger();
-    }
+    if (confirm('确定把记账本全部清空吗？')) { storeLedger([]); renderLedger(); }
   };
 
+  renderPay();
   renderLedger();
 </script>
 </body>
