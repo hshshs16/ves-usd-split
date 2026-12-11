@@ -88,7 +88,7 @@
 </head>
 <body>
 <main class="card">
-  <h1>VES/USD 换算 <span class="accent">+ AA 分账</span></h1>
+  <h1 id="h1">VES/USD 换算 <span class="accent">+ AA 分账</span></h1>
   <p class="sub" id="sub">汇率自动填，算完还能记谁 Pago Móvil 转了多少</p>
 
   <button class="mini" id="langBtn" style="float:right;margin-top:6px">ES</button>
@@ -138,7 +138,7 @@
   </section>
 
   <section class="page" id="pageLedger">
-  <div class="sec-head" style="border-top:0;margin-top:8px"><h2>Pago Móvil 收款</h2><button class="mini" id="payWipe">重置收款</button></div>
+  <div class="sec-head" style="border-top:0;margin-top:8px"><h2 id="payTitle">Pago Móvil 收款</h2><button class="mini" id="payWipe">重置收款</button></div>
   <div class="pay-form">
     <input id="payName" type="text" placeholder="谁转的">
     <input id="payAmt" type="number" min="0" step="0.01" inputmode="decimal" placeholder="转了多少 Bs">
@@ -148,6 +148,12 @@
   <p id="paySummary">还没有开始收款的账</p>
   <ul id="payList"></ul>
 
+  <div class="sec-head"><h2 id="manualTitle">＋ 单独记一笔</h2></div>
+  <div class="pay-form">
+    <input id="manualNote" type="text" placeholder="备注，如 午饭/打车">
+    <input id="manualAmt" type="number" min="0" step="0.01" inputmode="decimal" placeholder="金额 Bs">
+    <button id="manualAdd">记下这笔</button>
+  </div>
   <div class="sec-head"><h2 id="ledgerTitle">记账本</h2><button class="mini" id="wipe">全部清空</button></div>
   <p id="total"></p>
   <ul id="list"></ul>
@@ -164,11 +170,11 @@
     zh: { sub:'汇率自动填，算完还能记谁 Pago Móvil 转了多少', tabCalc:'换算分账', tabLedger:'收款记账',
       people:'几个人分', calc:'算一下', clear:'清空', save:'＋ 把这笔记进记账本',
       payWipe:'重置收款', payName:'谁转的', payAmt:'转了多少 Bs', payAdd:'记上',
-      ledger:'记账本', wipe:'全部清空', empty:'还没有记录', amtUsd:'总金额（美元 $）', amtEur:'总金额（欧元 €）', amtBs:'总金额（Bs）' },
+      ledger:'记账本', wipe:'全部清空', empty:'还没有记录', amtUsd:'总金额（美元 $）', amtEur:'总金额（欧元 €）', amtBs:'总金额（Bs）', title:'VES/USD 换算 + AA 分账', h1:'VES/USD 换算 <span class="accent">+ AA 分账</span>', copy:STR[lang].copy, copied:STR[lang].copied, datos:'我的 Pago Móvil datos（填一次，催款消息自动带上）', bank:'银行，如 Banesco', phone:'手机号 04xx', cedula:'Cédula，如 V-12345678', payTitle:'Pago Móvil 收款', ex20:'例如 20', ex5000:'例如 5000', ex4:'例如 4', ratePh:'正在自动获取…', rateLabel:'汇率（1 {s} = 多少 Bs）', rateNote:'已自动填入 {n}：1 {s} = {r} Bs（{d}）· 来源 <a href="https://tasabcvhoy.com/" target="_blank" rel="noopener">Tasa BCV Hoy</a>，也可以自己改', today:'今天', warnPeople:'人数至少填 1 哦', warnAmt:'金额和汇率也要填好哦', total:'总共', each:'每人', approx:'约', perPerson:'/ 人', paidFull:'已付清 ✓', short:'还差', over:'多付了', noName:'没写名字', warnPay:'转账金额要填好哦', confirmPayWipe:'重置收款记录吗？', confirmWipe:'确定把记账本全部清空吗？', due:'应收', collected:'已收', transfers:'笔转账 / 共', peopleUnit:'人', left:'还差', overCollected:'多收了', doneAll:'收齐了 ✓', noCollection:'还没有开始收款的账：先在换算页算一笔，点记账后这里才显示应收', recorded:'已记', recorded2:'笔转账，共', rateWord:'汇率', ledgerTotal:'共', ledgerEntries:'笔，合计', firstCalc:STR[lang].firstCalc, firstCalcCopy:STR[lang].firstCalcCopy, copyPrompt:'复制这段消息：', manualTitle:'＋ 单独记一笔', manualNote:'备注，如 午饭/打车', manualAmt:'金额 Bs', manualAdd:'记下这笔', manualWarn:'金额要填好哦' },
     es: { sub:'Tasa automática y control de pagos por Pago Móvil', tabCalc:'Convertir', tabLedger:'Cobros',
       people:'¿Entre cuántos?', calc:'Calcular', clear:'Limpiar', save:'＋ Guardar en el registro',
       payWipe:'Reiniciar cobros', payName:'¿Quién pagó?', payAmt:'Monto en Bs', payAdd:'Registrar',
-      ledger:'Registro', wipe:'Borrar todo', empty:'Sin registros todavía', amtUsd:'Monto total ($)', amtEur:'Monto total (€)', amtBs:'Monto total (Bs)' }
+      ledger:'Registro', wipe:'Borrar todo', empty:'Sin registros todavía', amtUsd:'Monto total ($)', amtEur:'Monto total (€)', amtBs:'Monto total (Bs)', title:'VES/USD + cuentas claras', h1:'VES/USD <span class="accent">+ cuentas claras</span>', copy:'📋 Copiar mensaje de cobro', copied:'✓ Copiado, pégalo y envíalo', datos:'Mis datos de Pago Móvil (una vez y se incluyen solos)', bank:'Banco, ej. Banesco', phone:'Teléfono 04xx', cedula:'Cédula, ej. V-12345678', payTitle:'Cobros Pago Móvil', ex20:'Ej. 20', ex5000:'Ej. 5000', ex4:'Ej. 4', ratePh:'Cargando tasa…', rateLabel:'Tasa (1 {s} = cuántos Bs)', rateNote:'Tasa automática {n}: 1 {s} = {r} Bs ({d}) · Fuente <a href="https://tasabcvhoy.com/" target="_blank" rel="noopener">Tasa BCV Hoy</a>, puedes cambiarla', today:'hoy', warnPeople:'Pon al menos 1 persona', warnAmt:'Completa el monto y la tasa', total:'Total', each:'Cada uno', approx:'≈', perPerson:'/ persona', paidFull:'Pagó completo ✓', short:'Faltan', over:'Pagó de más', noName:'Sin nombre', warnPay:'Completa el monto del pago', confirmPayWipe:'¿Reiniciar los cobros?', confirmWipe:'¿Borrar todo el registro?', due:'Por cobrar', collected:'Cobrado', transfers:'pagos /', peopleUnit:'personas', left:'Faltan', overCollected:'Sobran', doneAll:'¡Completo! ✓', noCollection:'Sin cobro activo: calcula algo y guárdalo para ver el monto por cobrar', recorded:'Registrados', recorded2:'pagos, total', rateWord:'tasa', ledgerTotal:'', ledgerEntries:'registros, total', firstCalc:'Calcula algo primero', firstCalcCopy:'Calcula algo primero', copyPrompt:'Copia este mensaje:', manualTitle:'＋ Anotar un gasto', manualNote:'Nota, ej. almuerzo/taxi', manualAmt:'Monto Bs', manualAdd:'Guardar', manualWarn:'Completa el monto' }
   };
   function applyLang() {
     var s = STR[lang];
@@ -188,40 +194,29 @@
     document.getElementById('wipe').textContent = s.wipe;
     document.getElementById('empty').textContent = s.empty;
     document.getElementById('langBtn').textContent = lang === 'es' ? '中文' : 'ES';
+    document.title = s.title;
+    document.getElementById('h1').innerHTML = s.h1;
+    document.getElementById('copyMsg').textContent = s.copy;
+    document.getElementById('datosTitle').textContent = s.datos;
+    document.getElementById('myBank').placeholder = s.bank;
+    document.getElementById('myPhone').placeholder = s.phone;
+    document.getElementById('myCedula').placeholder = s.cedula;
+    document.getElementById('payTitle').textContent = s.payTitle;
+    document.getElementById('people').placeholder = s.ex4;
+    document.getElementById('rate').placeholder = s.ratePh;
+    document.getElementById('manualTitle').textContent = s.manualTitle;
+    document.getElementById('manualNote').placeholder = s.manualNote;
+    document.getElementById('manualAmt').placeholder = s.manualAmt;
+    document.getElementById('manualAdd').textContent = s.manualAdd;
     if (typeof refreshLabels === 'function') refreshLabels();
   }
   document.getElementById('langBtn').onclick = function () {
     lang = lang === 'es' ? 'zh' : 'es';
     localStorage.setItem('ves-usd-split-lang', lang);
-  
-  // ===== 一键复制催款消息 =====
-  ['myBank','myPhone','myCedula'].forEach(function (id) {
-    var el = document.getElementById(id);
-    el.value = localStorage.getItem('ves-usd-split-' + id) || '';
-    el.oninput = function () { localStorage.setItem('ves-usd-split-' + id, el.value.trim()); };
-  });
-  document.getElementById('copyMsg').onclick = function () {
-    var c = lastCalc || collection;
-    if (!c) { document.getElementById('result').textContent = '先算一笔，再复制催款消息哦'; return; }
-    var msg = 'Hola! Somos ' + c.people + ', el total fue ' + c.totalBs.toFixed(2) +
-      ' Bs, así que cada uno debe ' + c.eachBs.toFixed(2) + ' Bs. Me hacen Pago Móvil porfa 🙏';
-    var bank = document.getElementById('myBank').value.trim();
-    var phone = document.getElementById('myPhone').value.trim();
-    var ced = document.getElementById('myCedula').value.trim();
-    if (bank || phone || ced) {
-      msg += '\nMis datos: ' + [bank, phone, ced].filter(Boolean).join(' · ');
-    }
-    function done() {
-      var b = document.getElementById('copyMsg');
-      b.textContent = '✓ 已复制，去粘贴发送吧';
-      setTimeout(function () { b.textContent = '📋 复制催款消息（西班牙语）'; }, 2000);
-    }
-    if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(msg).then(done).catch(function () { prompt('复制这段消息：', msg); });
-    } else { prompt('复制这段消息：', msg); }
-  };
-
-  applyLang();
+    applyLang();
+    if (typeof renderPay === 'function') renderPay();
+    if (typeof renderLedger === 'function') renderLedger();
+    if (typeof applyRate === 'function') applyRate();
   };
 
   // ===== 两个页面切换 =====
@@ -254,9 +249,9 @@
     document.getElementById('amtLabel').textContent =
       dir === 'usd' ? (rateSrc === 'bcv_eur' ? STR[lang].amtEur : STR[lang].amtUsd) : STR[lang].amtBs;
     document.getElementById('rateLabel').textContent =
-      '汇率（1 ' + curSym() + ' = 多少 Bs）';
+      STR[lang].rateLabel.replace('{s}', curSym());
     document.getElementById('usd').placeholder =
-      dir === 'usd' ? '例如 20' : '例如 5000';
+      dir === 'usd' ? STR[lang].ex20 : STR[lang].ex5000;
   }
   function setDir(d) {
     dir = d;
@@ -273,8 +268,7 @@
     if (r) {
       document.getElementById('rate').value = r.rate;
       document.getElementById('rateNote').innerHTML =
-        '已自动填入 ' + r.name + '：1 ' + curSym() + ' = ' + r.rate + ' Bs（' + (r.date || '今天') +
-        '）· 来源 <a href="https://tasabcvhoy.com/" target="_blank" rel="noopener">Tasa BCV Hoy</a>，也可以自己改';
+        STR[lang].rateNote.replace('{n}', r.name).replace('{s}', curSym()).replace('{r}', r.rate).replace('{d}', r.date || STR[lang].today);
     }
     refreshLabels();
   }
@@ -303,16 +297,16 @@
     var amt = parseFloat(document.getElementById('usd').value);
     var rate = parseFloat(document.getElementById('rate').value);
     var people = parseInt(document.getElementById('people').value, 10);
-    if (!(people >= 1)) { warn('人数至少填 1 哦'); return; }
-    if (!(amt >= 0) || !(rate > 0)) { warn('金额和汇率也要填好哦'); return; }
+    if (!(people >= 1)) { warn(STR[lang].warnPeople); return; }
+    if (!(amt >= 0) || !(rate > 0)) { warn(STR[lang].warnAmt); return; }
     // 方向：填美元就乘汇率得 Bs；填 Bs 就除以汇率反算美元
     var usd = dir === 'usd' ? amt : amt / rate;
     var totalBs = dir === 'usd' ? amt * rate : amt;
     var eachUsd = usd / people, eachBs = totalBs / people;
     document.getElementById('result').innerHTML =
-      '<span>总共 ' + usd.toFixed(2) + ' ' + curSym() + '（' + totalBs.toFixed(2) + ' Bs）</span>' +
-      '<span class="big">每人 ' + eachBs.toFixed(2) + ' Bs</span>' +
-      '<span>约 ' + eachUsd.toFixed(2) + ' ' + curSym() + ' / 人</span>';
+      '<span>' + STR[lang].total + ' ' + usd.toFixed(2) + ' ' + curSym() + '（' + totalBs.toFixed(2) + ' Bs）</span>' +
+      '<span class="big">' + STR[lang].each + ' ' + eachBs.toFixed(2) + ' Bs</span>' +
+      '<span>' + STR[lang].approx + ' ' + eachUsd.toFixed(2) + ' ' + curSym() + ' ' + STR[lang].perPerson + '</span>';
     lastCalc = { usd: usd, sym: curSym(), rate: rate, people: people, totalBs: totalBs, eachBs: eachBs };
     // 注意：只是算了一下，不自动变成应收；点记账后才开始收款
   };
@@ -337,9 +331,9 @@
       var status = '';
       if (collection) {
         var diff = r.amt - collection.eachBs;
-        if (Math.abs(diff) < 0.01) status = '<span class="ok">已付清 ✓</span>';
-        else if (diff < 0) status = '<span class="short">还差 ' + Math.abs(diff).toFixed(2) + ' Bs</span>';
-        else status = '<span class="over">多付了 ' + diff.toFixed(2) + ' Bs</span>';
+        if (Math.abs(diff) < 0.01) status = '<span class="ok">' + STR[lang].paidFull + '</span>';
+        else if (diff < 0) status = '<span class="short">' + STR[lang].short + ' ' + Math.abs(diff).toFixed(2) + ' Bs</span>';
+        else status = '<span class="over">' + STR[lang].over + ' ' + diff.toFixed(2) + ' Bs</span>';
       }
       var li = document.createElement('li');
       li.innerHTML = '<div><div>' + r.name + '</div><div class="meta">' + r.date + ' ' + status + '</div></div>' +
@@ -353,24 +347,24 @@
     if (!collection) {
       bar.style.width = '0';
       sum.textContent = rows.length
-        ? '已记 ' + rows.length + ' 笔转账，共 ' + paid.toFixed(2) + ' Bs（先算一笔才能看还差多少）'
-        : '还没有开始收款的账：先在换算页算一笔，点记账后这里才显示应收';
+        ? STR[lang].recorded + ' ' + rows.length + ' ' + STR[lang].recorded2 + ' ' + paid.toFixed(2) + ' Bs'
+        : STR[lang].noCollection;
       return;
     }
     var left = collection.totalBs - paid;
     bar.style.width = Math.min(100, paid / collection.totalBs * 100) + '%';
     sum.innerHTML =
-      '应收 <b>' + collection.totalBs.toFixed(2) + ' Bs</b>（每人 ' + collection.eachBs.toFixed(2) + ' Bs）<br>' +
-      '已收 <b>' + paid.toFixed(2) + ' Bs</b>，' + rows.length + ' 笔转账 / 共 ' + collection.people + ' 人<br>' +
-      (left > 0.005 ? '还差 <b>' + left.toFixed(2) + ' Bs</b>'
-        : left < -0.005 ? '多收了 <b>' + Math.abs(left).toFixed(2) + ' Bs</b>'
-        : '<b>收齐了 ✓</b>');
+      STR[lang].due + ' <b>' + collection.totalBs.toFixed(2) + ' Bs</b>（' + STR[lang].each + ' ' + collection.eachBs.toFixed(2) + ' Bs）<br>' +
+      STR[lang].collected + ' <b>' + paid.toFixed(2) + ' Bs</b>，' + rows.length + ' ' + STR[lang].transfers + ' ' + collection.people + ' ' + STR[lang].peopleUnit + '<br>' +
+      (left > 0.005 ? STR[lang].left + ' <b>' + left.toFixed(2) + ' Bs</b>'
+        : left < -0.005 ? STR[lang].overCollected + ' <b>' + Math.abs(left).toFixed(2) + ' Bs</b>'
+        : '<b>' + STR[lang].doneAll + '</b>');
   }
 
   document.getElementById('payAdd').onclick = function () {
-    var name = document.getElementById('payName').value.trim() || '没写名字';
+    var name = document.getElementById('payName').value.trim() || STR[lang].noName;
     var amt = parseFloat(document.getElementById('payAmt').value);
-    if (!(amt > 0)) { alert('转账金额要填好哦'); return; }
+    if (!(amt > 0)) { alert(STR[lang].warnPay); return; }
     var now = new Date();
     var date = (now.getMonth() + 1) + '月' + now.getDate() + '日 ' +
       String(now.getHours()).padStart(2, '0') + ':' + String(now.getMinutes()).padStart(2, '0');
@@ -382,7 +376,7 @@
     renderPay();
   };
   document.getElementById('payWipe').onclick = function () {
-    if (confirm('重置收款记录吗？')) { storePay([]); collection = null; localStorage.removeItem('ves-usd-split-collection'); renderPay(); }
+    if (confirm(STR[lang].confirmPayWipe)) { storePay([]); collection = null; localStorage.removeItem('ves-usd-split-collection'); renderPay(); }
   };
 
   // ===== 记账本 =====
@@ -396,8 +390,11 @@
     rows.forEach(function (r, i) {
       sumUsd += r.usd; sumBs += r.totalBs;
       var li = document.createElement('li');
-      li.innerHTML = '<div><div>' + r.usd.toFixed(2) + ' ' + (r.sym || '$') + ' ÷ ' + r.people + ' 人</div>' +
-        '<div class="meta">' + r.date + ' · 汇率 ' + r.rate + ' · 每人 ' + r.eachBs.toFixed(2) + ' Bs</div></div>' +
+      li.innerHTML = r.note !== undefined
+        ? '<div><div>' + r.note + '</div><div class="meta">' + r.date + '</div></div>' +
+          '<span class="amt">' + r.totalBs.toFixed(2) + ' Bs</span>'
+        : '<div><div>' + r.usd.toFixed(2) + ' ' + (r.sym || '$') + ' ÷ ' + r.people + ' ' + STR[lang].peopleUnit + '</div>' +
+        '<div class="meta">' + r.date + ' · ' + STR[lang].rateWord + ' ' + r.rate + ' · ' + STR[lang].each + ' ' + r.eachBs.toFixed(2) + ' Bs</div></div>' +
         '<div class="amt">' + r.totalBs.toFixed(2) + ' Bs</div>';
       var del = document.createElement('button');
       del.className = 'del'; del.textContent = '✕';
@@ -406,10 +403,10 @@
     });
     document.getElementById('empty').style.display = rows.length ? 'none' : 'block';
     document.getElementById('total').innerHTML = rows.length
-      ? '共 <b>' + rows.length + '</b> 笔，合计 <b>' + sumUsd.toFixed(2) + ' $</b>（<b>' + sumBs.toFixed(2) + ' Bs</b>）' : '';
+      ? STR[lang].ledgerTotal + ' <b>' + rows.length + '</b> ' + STR[lang].ledgerEntries + ' <b>' + sumUsd.toFixed(2) + ' $</b>（<b>' + sumBs.toFixed(2) + ' Bs</b>）' : '';
   }
   document.getElementById('save').onclick = function () {
-    if (!lastCalc) { document.getElementById('result').textContent = '先算一笔，再记下来哦'; return; }
+    if (!lastCalc) { document.getElementById('result').textContent = STR[lang].firstCalc; return; }
     var now = new Date();
     var date = (now.getMonth() + 1) + '月' + now.getDate() + '日 ' +
       String(now.getHours()).padStart(2, '0') + ':' + String(now.getMinutes()).padStart(2, '0');
@@ -421,7 +418,7 @@
     renderPay(); showPage('ledger');
   };
   document.getElementById('wipe').onclick = function () {
-    if (confirm('确定把记账本全部清空吗？')) { storeLedger([]); renderLedger(); }
+    if (confirm(STR[lang].confirmWipe)) { storeLedger([]); renderLedger(); }
   };
 
 
@@ -433,7 +430,7 @@
   });
   document.getElementById('copyMsg').onclick = function () {
     var c = lastCalc || collection;
-    if (!c) { document.getElementById('result').textContent = '先算一笔，再复制催款消息哦'; return; }
+    if (!c) { document.getElementById('result').textContent = STR[lang].firstCalcCopy; return; }
     var msg = 'Hola! Somos ' + c.people + ', el total fue ' + c.totalBs.toFixed(2) +
       ' Bs, así que cada uno debe ' + c.eachBs.toFixed(2) + ' Bs. Me hacen Pago Móvil porfa 🙏';
     var bank = document.getElementById('myBank').value.trim();
@@ -444,14 +441,27 @@
     }
     function done() {
       var b = document.getElementById('copyMsg');
-      b.textContent = '✓ 已复制，去粘贴发送吧';
-      setTimeout(function () { b.textContent = '📋 复制催款消息（西班牙语）'; }, 2000);
+      b.textContent = STR[lang].copied;
+      setTimeout(function () { b.textContent = STR[lang].copy; }, 2000);
     }
     if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(msg).then(done).catch(function () { prompt('复制这段消息：', msg); });
-    } else { prompt('复制这段消息：', msg); }
+      navigator.clipboard.writeText(msg).then(done).catch(function () { prompt(STR[lang].copyPrompt, msg); });
+    } else { prompt(STR[lang].copyPrompt, msg); }
   };
 
+  document.getElementById('manualAdd').onclick = function () {
+    var amt = parseFloat(document.getElementById('manualAmt').value);
+    if (!(amt > 0)) { alert(STR[lang].manualWarn); return; }
+    var note = document.getElementById('manualNote').value.trim() || '—';
+    var now = new Date();
+    var date = (now.getMonth() + 1) + '/' + now.getDate() + ' ' +
+      String(now.getHours()).padStart(2, '0') + ':' + String(now.getMinutes()).padStart(2, '0');
+    var rows = loadLedger();
+    rows.unshift({ date: date, note: note, usd: 0, totalBs: amt });
+    storeLedger(rows); renderLedger();
+    document.getElementById('manualNote').value = '';
+    document.getElementById('manualAmt').value = '';
+  };
   applyLang();
   renderPay();
   renderLedger();
