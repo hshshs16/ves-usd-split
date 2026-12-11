@@ -4,57 +4,90 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>VES/USD 换算 + AA 分账</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700;900&display=swap" rel="stylesheet">
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; }
   body {
-    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-family: "Noto Sans SC", system-ui, -apple-system, sans-serif;
     min-height: 100vh;
-    display: flex; align-items: center; justify-content: center;
-    padding: 20px;
-    background: linear-gradient(160deg, #0f172a 0%, #1e3a8a 55%, #2563eb 100%);
-    color: #0f172a;
+    display: flex; align-items: flex-start; justify-content: center;
+    padding: 24px 16px 40px;
+    background: radial-gradient(120% 90% at 50% 0%, #134e4a 0%, #0b1220 60%);
+    color: #e6f4f1;
   }
   .card {
-    width: 100%; max-width: 400px;
-    background: #ffffff;
+    width: 100%; max-width: 420px;
+    background: #10201d;
+    border: 1px solid rgba(45, 212, 191, .25);
     border-radius: 20px;
     padding: 28px 24px;
-    box-shadow: 0 24px 60px rgba(2, 6, 23, .45);
+    box-shadow: 0 24px 60px rgba(0, 0, 0, .55);
   }
-  h1 { font-size: 22px; letter-spacing: .2px; }
-  .sub { margin-top: 6px; font-size: 13px; color: #64748b; }
-  label { display: block; margin-top: 18px; font-size: 13px; font-weight: 600; color: #334155; }
+  h1 { font-size: 22px; font-weight: 900; letter-spacing: .3px; }
+  h1 .accent { color: #2dd4bf; }
+  .sub { margin-top: 6px; font-size: 13px; color: #8fb8b0; }
+  label { display: block; margin-top: 18px; font-size: 13px; font-weight: 700; color: #b7d8d1; }
   input {
     margin-top: 6px; width: 100%;
-    font-size: 18px; padding: 12px 14px;
-    border: 1.5px solid #e2e8f0; border-radius: 12px;
-    background: #f8fafc; outline: none;
-    transition: border-color .15s, background .15s;
+    font: inherit; font-size: 18px; padding: 12px 14px;
+    border: 1.5px solid #1f3a35; border-radius: 12px;
+    background: #0b1715; color: #e6f4f1; outline: none;
+    transition: border-color .15s;
   }
-  input:focus { border-color: #2563eb; background: #fff; }
+  input:focus { border-color: #2dd4bf; }
+  input::placeholder { color: #55756e; }
   .row { display: flex; gap: 10px; margin-top: 22px; }
   button {
-    flex: 1; font-size: 17px; font-weight: 600;
+    flex: 1; font: inherit; font-size: 17px; font-weight: 700;
     padding: 13px 0; border: 0; border-radius: 12px; cursor: pointer;
     transition: transform .08s, opacity .15s;
   }
   button:active { transform: scale(.97); }
-  #calc { background: #2563eb; color: #fff; }
+  #calc { background: #14b8a6; color: #04211c; }
   #calc:hover { opacity: .92; }
-  #clear { flex: 0 0 96px; background: #eef2f7; color: #334155; }
+  #clear { flex: 0 0 84px; background: #1a2f2b; color: #b7d8d1; }
   #result {
     margin-top: 20px; padding: 16px;
-    background: #eff6ff; border-radius: 12px;
-    font-size: 18px; font-weight: 700; color: #1e3a8a;
+    background: rgba(45, 212, 191, .12);
+    border: 1px solid rgba(45, 212, 191, .3);
+    border-radius: 12px;
+    font-size: 18px; font-weight: 700; color: #99f6e4;
     text-align: center; min-height: 56px;
     display: flex; align-items: center; justify-content: center;
   }
-  #result:empty::before { content: "结果会显示在这里"; font-size: 14px; font-weight: 400; color: #94a3b8; }
+  #result:empty::before { content: "结果会显示在这里"; font-size: 14px; font-weight: 400; color: #55756e; }
+  #save {
+    width: 100%; margin-top: 12px;
+    background: transparent; color: #2dd4bf;
+    border: 1.5px dashed rgba(45, 212, 191, .5);
+    font-size: 15px; padding: 11px 0;
+  }
+  .ledger-head {
+    display: flex; justify-content: space-between; align-items: baseline;
+    margin-top: 28px; padding-top: 20px;
+    border-top: 1px solid #1f3a35;
+  }
+  .ledger-head h2 { font-size: 16px; font-weight: 900; }
+  #wipe { flex: none; background: none; color: #8fb8b0; font-size: 13px; font-weight: 400; padding: 4px 0; }
+  #total { margin-top: 8px; font-size: 13px; color: #8fb8b0; }
+  #total b { color: #99f6e4; }
+  ul { list-style: none; margin-top: 12px; }
+  li {
+    display: flex; justify-content: space-between; align-items: center; gap: 10px;
+    padding: 12px 14px; margin-top: 8px;
+    background: #0b1715; border: 1px solid #1a2f2b; border-radius: 12px;
+    font-size: 14px;
+  }
+  li .meta { color: #8fb8b0; font-size: 12px; margin-top: 2px; }
+  li .amt { font-weight: 700; color: #99f6e4; white-space: nowrap; }
+  li .del { flex: none; background: none; color: #55756e; font-size: 16px; padding: 4px 2px; }
+  .empty { margin-top: 14px; font-size: 13px; color: #55756e; text-align: center; }
 </style>
 </head>
 <body>
   <main class="card">
-    <h1>VES/USD 换算 + AA 分账</h1>
+    <h1>VES/USD 换算 <span class="accent">+ AA 分账</span></h1>
     <p class="sub">填金额、汇率和人数，一键算每人多少</p>
 
     <label>总金额（美元 $）
@@ -72,15 +105,27 @@
       <button id="clear">清空</button>
     </div>
     <p id="result"></p>
+    <button id="save">＋ 把这笔记下来</button>
+
+    <div class="ledger-head">
+      <h2>记账本</h2>
+      <button id="wipe">全部清空</button>
+    </div>
+    <p id="total"></p>
+    <ul id="list"></ul>
+    <p class="empty" id="empty">还没有记录，算完一笔点上面记下来</p>
   </main>
 
 <script>
+  var lastCalc = null; // 最近一次算出的结果，记账时用
+
   // 清空按钮：把三个输入框和结果都清掉
   document.getElementById('clear').onclick = function () {
     document.getElementById('usd').value = '';
     document.getElementById('rate').value = '';
     document.getElementById('people').value = '';
     document.getElementById('result').textContent = '';
+    lastCalc = null;
   };
 
   document.getElementById('calc').onclick = function () {
@@ -90,10 +135,12 @@
     // 先检查再算：人数小于 1（或没填）就提醒，别除以 0 算出 Infinity
     if (!(people >= 1)) {
       document.getElementById('result').textContent = '人数至少填 1 哦';
+      lastCalc = null;
       return;
     }
     if (!(usd >= 0) || !(rate > 0)) {
       document.getElementById('result').textContent = '金额和汇率也要填好哦';
+      lastCalc = null;
       return;
     }
     var totalBs = usd * rate;
@@ -102,7 +149,67 @@
     document.getElementById('result').textContent =
       '总共 ' + totalBs.toFixed(2) + ' Bs，每人 ' +
       eachUsd.toFixed(2) + ' $（' + eachBs.toFixed(2) + ' Bs）';
+    lastCalc = { usd: usd, rate: rate, people: people, totalBs: totalBs, eachBs: eachBs };
   };
+
+  // ===== 记账本：存在浏览器 localStorage 里，关掉页面也不会丢 =====
+  var KEY = 'ves-usd-split-ledger';
+
+  function loadLedger() {
+    try { return JSON.parse(localStorage.getItem(KEY)) || []; }
+    catch (e) { return []; }
+  }
+  function storeLedger(rows) {
+    localStorage.setItem(KEY, JSON.stringify(rows));
+  }
+  function renderLedger() {
+    var rows = loadLedger();
+    var list = document.getElementById('list');
+    list.innerHTML = '';
+    var sumUsd = 0, sumBs = 0;
+    rows.forEach(function (r, i) {
+      sumUsd += r.usd; sumBs += r.totalBs;
+      var li = document.createElement('li');
+      li.innerHTML =
+        '<div><div>' + r.usd.toFixed(2) + ' $ ÷ ' + r.people + ' 人</div>' +
+        '<div class="meta">' + r.date + ' · 汇率 ' + r.rate + ' · 每人 ' + r.eachBs.toFixed(2) + ' Bs</div></div>' +
+        '<div class="amt">' + r.totalBs.toFixed(2) + ' Bs</div>';
+      var del = document.createElement('button');
+      del.className = 'del'; del.textContent = '✕'; del.title = '删掉这笔';
+      del.onclick = function () {
+        var cur = loadLedger(); cur.splice(i, 1); storeLedger(cur); renderLedger();
+      };
+      li.appendChild(del);
+      list.appendChild(li);
+    });
+    document.getElementById('empty').style.display = rows.length ? 'none' : 'block';
+    document.getElementById('total').innerHTML = rows.length
+      ? '共 <b>' + rows.length + '</b> 笔，合计 <b>' + sumUsd.toFixed(2) + ' $</b>（<b>' + sumBs.toFixed(2) + ' Bs</b>）'
+      : '';
+  }
+
+  document.getElementById('save').onclick = function () {
+    if (!lastCalc) {
+      document.getElementById('result').textContent = '先算一笔，再记下来哦';
+      return;
+    }
+    var now = new Date();
+    var date = (now.getMonth() + 1) + '月' + now.getDate() + '日 ' +
+      String(now.getHours()).padStart(2, '0') + ':' + String(now.getMinutes()).padStart(2, '0');
+    var rows = loadLedger();
+    rows.unshift(Object.assign({ date: date }, lastCalc));
+    storeLedger(rows);
+    renderLedger();
+  };
+
+  document.getElementById('wipe').onclick = function () {
+    if (confirm('确定把记账本全部清空吗？')) {
+      storeLedger([]);
+      renderLedger();
+    }
+  };
+
+  renderLedger();
 </script>
 </body>
 </html>
