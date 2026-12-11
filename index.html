@@ -5,26 +5,74 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>VES/USD 换算 + AA 分账</title>
 <style>
-  /* 任务1：把主色 #2563eb 改成你喜欢的颜色，看看页面哪里变了 */
-  body { font-family: system-ui, sans-serif; margin: 24px; line-height: 1.6; }
-  h1 { color: #2563eb; font-size: 22px; }
-  label { display: block; margin-top: 14px; }
-  input { font-size: 18px; padding: 8px; width: 100%; max-width: 320px; }
-  button { margin-top: 18px; font-size: 18px; padding: 10px 22px;
-           background: #2563eb; color: #fff; border: 0; border-radius: 8px; }
-  #result { margin-top: 18px; font-size: 20px; font-weight: 600; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    min-height: 100vh;
+    display: flex; align-items: center; justify-content: center;
+    padding: 20px;
+    background: linear-gradient(160deg, #0f172a 0%, #1e3a8a 55%, #2563eb 100%);
+    color: #0f172a;
+  }
+  .card {
+    width: 100%; max-width: 400px;
+    background: #ffffff;
+    border-radius: 20px;
+    padding: 28px 24px;
+    box-shadow: 0 24px 60px rgba(2, 6, 23, .45);
+  }
+  h1 { font-size: 22px; letter-spacing: .2px; }
+  .sub { margin-top: 6px; font-size: 13px; color: #64748b; }
+  label { display: block; margin-top: 18px; font-size: 13px; font-weight: 600; color: #334155; }
+  input {
+    margin-top: 6px; width: 100%;
+    font-size: 18px; padding: 12px 14px;
+    border: 1.5px solid #e2e8f0; border-radius: 12px;
+    background: #f8fafc; outline: none;
+    transition: border-color .15s, background .15s;
+  }
+  input:focus { border-color: #2563eb; background: #fff; }
+  .row { display: flex; gap: 10px; margin-top: 22px; }
+  button {
+    flex: 1; font-size: 17px; font-weight: 600;
+    padding: 13px 0; border: 0; border-radius: 12px; cursor: pointer;
+    transition: transform .08s, opacity .15s;
+  }
+  button:active { transform: scale(.97); }
+  #calc { background: #2563eb; color: #fff; }
+  #calc:hover { opacity: .92; }
+  #clear { flex: 0 0 96px; background: #eef2f7; color: #334155; }
+  #result {
+    margin-top: 20px; padding: 16px;
+    background: #eff6ff; border-radius: 12px;
+    font-size: 18px; font-weight: 700; color: #1e3a8a;
+    text-align: center; min-height: 56px;
+    display: flex; align-items: center; justify-content: center;
+  }
+  #result:empty::before { content: "结果会显示在这里"; font-size: 14px; font-weight: 400; color: #94a3b8; }
 </style>
 </head>
 <body>
-  <h1>VES/USD 换算 + AA 分账</h1>
+  <main class="card">
+    <h1>VES/USD 换算 + AA 分账</h1>
+    <p class="sub">填金额、汇率和人数，一键算每人多少</p>
 
-  <label>总金额（美元 $）<br><input id="usd" type="number" min="0" step="0.01" placeholder="例如 20"></label>
-  <label>汇率（1 美元 = 多少 Bs）<br><input id="rate" type="number" min="0" step="0.01" placeholder="填今天的汇率"></label>
-  <label>几个人分<br><input id="people" type="number" min="1" step="1" placeholder="例如 4"></label>
+    <label>总金额（美元 $）
+      <input id="usd" type="number" min="0" step="0.01" inputmode="decimal" placeholder="例如 20">
+    </label>
+    <label>汇率（1 美元 = 多少 Bs）
+      <input id="rate" type="number" min="0" step="0.01" inputmode="decimal" placeholder="填今天的汇率">
+    </label>
+    <label>几个人分
+      <input id="people" type="number" min="1" step="1" inputmode="numeric" placeholder="例如 4">
+    </label>
 
-  <button id="calc">算一下</button>
-  <button id="clear" style="background:#e5e7eb;color:#111;margin-left:8px;">清空</button>
-  <p id="result"></p>
+    <div class="row">
+      <button id="calc">算一下</button>
+      <button id="clear">清空</button>
+    </div>
+    <p id="result"></p>
+  </main>
 
 <script>
   // 清空按钮：把三个输入框和结果都清掉
