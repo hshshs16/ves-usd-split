@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VES/USD 换算 + AA 分账</title>
+<style>
+  /* 任务1：把主色 #2563eb 改成你喜欢的颜色，看看页面哪里变了 */
+  body { font-family: system-ui, sans-serif; margin: 24px; line-height: 1.6; }
+  h1 { color: #2563eb; font-size: 22px; }
+  label { display: block; margin-top: 14px; }
+  input { font-size: 18px; padding: 8px; width: 100%; max-width: 320px; }
+  button { margin-top: 18px; font-size: 18px; padding: 10px 22px;
+           background: #2563eb; color: #fff; border: 0; border-radius: 8px; }
+  #result { margin-top: 18px; font-size: 20px; font-weight: 600; }
+</style>
+</head>
+<body>
+  <h1>VES/USD 换算 + AA 分账</h1>
+
+  <label>总金额（美元 $）<br><input id="usd" type="number" min="0" step="0.01" placeholder="例如 20"></label>
+  <label>汇率（1 美元 = 多少 Bs）<br><input id="rate" type="number" min="0" step="0.01" placeholder="填今天的汇率"></label>
+  <label>几个人分<br><input id="people" type="number" min="1" step="1" placeholder="例如 4"></label>
+
+  <button id="calc">算一下</button>
+  <!-- 任务2：自己再加一个「清空」按钮，把三个输入框和结果都清掉 -->
+  <p id="result"></p>
+
+<script>
+  // 任务3：如果人数填 0 或空着，下面会算出什么？想想该怎么提醒用户
+  document.getElementById('calc').onclick = function () {
+    var usd = parseFloat(document.getElementById('usd').value);
+    var rate = parseFloat(document.getElementById('rate').value);
+    var people = parseInt(document.getElementById('people').value, 10);
+    var totalBs = usd * rate;
+    var eachUsd = usd / people;
+    var eachBs = totalBs / people;
+    document.getElementById('result').textContent =
+      '总共 ' + totalBs.toFixed(2) + ' Bs，每人 ' +
+      eachUsd.toFixed(2) + ' $（' + eachBs.toFixed(2) + ' Bs）';
+  };
+</script>
+</body>
+</html>
