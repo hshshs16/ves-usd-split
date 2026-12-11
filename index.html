@@ -23,10 +23,18 @@
   <label>几个人分<br><input id="people" type="number" min="1" step="1" placeholder="例如 4"></label>
 
   <button id="calc">算一下</button>
-  <!-- 任务2：自己再加一个「清空」按钮，把三个输入框和结果都清掉 -->
+  <button id="clear" style="background:#e5e7eb;color:#111;margin-left:8px;">清空</button>
   <p id="result"></p>
 
 <script>
+  // 清空按钮：把三个输入框和结果都清掉
+  document.getElementById('clear').onclick = function () {
+    document.getElementById('usd').value = '';
+    document.getElementById('rate').value = '';
+    document.getElementById('people').value = '';
+    document.getElementById('result').textContent = '';
+  };
+
   document.getElementById('calc').onclick = function () {
     var usd = parseFloat(document.getElementById('usd').value);
     var rate = parseFloat(document.getElementById('rate').value);
