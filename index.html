@@ -84,7 +84,11 @@
   <h1>VES/USD 换算 <span class="accent">+ AA 分账</span></h1>
   <p class="sub">汇率自动填，算完还能记谁 Pago Móvil 转了多少</p>
 
-  <label>总金额（美元 $）
+  <div class="chips" style="margin-top:20px">
+    <button class="chip on" id="dirUsd">$ → Bs</button>
+    <button class="chip" id="dirBs">Bs → $</button>
+  </div>
+  <label><span id="amtLabel">总金额（美元 $）</span>
     <input id="usd" type="number" min="0" step="0.01" inputmode="decimal" placeholder="例如 20">
   </label>
   <label>汇率（1 美元 = 多少 Bs）
@@ -128,6 +132,19 @@
   var lastCalc = null;
   var rates = {};       // 自动汇率：bcv_usd / paralelo / promedio
   var rateSrc = 'bcv_usd';
+  var dir = 'usd';      // usd = 金额填美元；bs = 金额填 Bs 反算美元
+
+  function setDir(d) {
+    dir = d;
+    document.getElementById('dirUsd').classList.toggle('on', d === 'usd');
+    document.getElementById('dirBs').classList.toggle('on', d === 'bs');
+    document.getElementById('amtLabel').textContent =
+      d === 'usd' ? '总金额（美元 $）' : '总金额（Bs）';
+    document.getElementById('usd').placeholder =
+      d === 'usd' ? '例如 20' : '例如 5000';
+  }
+  document.getElementById('dirUsd').onclick = function () { setDir('usd'); };
+  document.getElementById('dirBs').onclick = function () { setDir('bs'); };
 
   // ===== 自动汇率 =====
   function applyRate() {
@@ -162,14 +179,17 @@
   };
 
   document.getElementById('calc').onclick = function () {
-    var usd = parseFloat(document.getElementById('usd').value);
+    var amt = parseFloat(document.getElementById('usd').value);
     var rate = parseFloat(document.getElementById('rate').value);
     var people = parseInt(document.getElementById('people').value, 10);
     if (!(people >= 1)) { warn('人数至少填 1 哦'); return; }
-    if (!(usd >= 0) || !(rate > 0)) { warn('金额和汇率也要填好哦'); return; }
-    var totalBs = usd * rate, eachUsd = usd / people, eachBs = totalBs / people;
+    if (!(amt >= 0) || !(rate > 0)) { warn('金额和汇率也要填好哦'); return; }
+    // 方向：填美元就乘汇率得 Bs；填 Bs 就除以汇率反算美元
+    var usd = dir === 'usd' ? amt : amt / rate;
+    var totalBs = dir === 'usd' ? amt * rate : amt;
+    var eachUsd = usd / people, eachBs = totalBs / people;
     document.getElementById('result').textContent =
-      '总共 ' + totalBs.toFixed(2) + ' Bs，每人 ' +
+      '总共 ' + usd.toFixed(2) + ' $（' + totalBs.toFixed(2) + ' Bs），每人 ' +
       eachUsd.toFixed(2) + ' $（' + eachBs.toFixed(2) + ' Bs）';
     lastCalc = { usd: usd, rate: rate, people: people, totalBs: totalBs, eachBs: eachBs };
     localStorage.setItem('ves-usd-split-lastcalc', JSON.stringify(lastCalc));
