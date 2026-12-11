@@ -141,14 +141,21 @@
   var rateSrc = 'bcv_usd';
   var dir = 'usd';      // usd = 金额填美元；bs = 金额填 Bs 反算美元
 
+  function curSym() { return rateSrc === 'bcv_eur' ? '€' : '$'; }
+  function curName() { return rateSrc === 'bcv_eur' ? '欧元 €' : '美元 $'; }
+  function refreshLabels() {
+    document.getElementById('dirUsd').textContent = curSym() + ' → Bs';
+    document.getElementById('dirBs').textContent = 'Bs → ' + curSym();
+    document.getElementById('amtLabel').textContent =
+      dir === 'usd' ? '总金额（' + curName() + '）' : '总金额（Bs）';
+    document.getElementById('usd').placeholder =
+      dir === 'usd' ? '例如 20' : '例如 5000';
+  }
   function setDir(d) {
     dir = d;
     document.getElementById('dirUsd').classList.toggle('on', d === 'usd');
     document.getElementById('dirBs').classList.toggle('on', d === 'bs');
-    document.getElementById('amtLabel').textContent =
-      d === 'usd' ? '总金额（美元 $）' : '总金额（Bs）';
-    document.getElementById('usd').placeholder =
-      d === 'usd' ? '例如 20' : '例如 5000';
+    refreshLabels();
   }
   document.getElementById('dirUsd').onclick = function () { setDir('usd'); };
   document.getElementById('dirBs').onclick = function () { setDir('bs'); };
@@ -158,20 +165,20 @@
     var r = rates[rateSrc];
     if (r) {
       document.getElementById('rate').value = r.rate;
-      var sym = rateSrc === 'bcv_eur' ? '€' : '$';
       document.getElementById('rateNote').innerHTML =
-        '已自动填入 ' + r.name + '：1 ' + sym + ' = ' + r.rate + ' Bs（' + (r.date || '今天') +
+        '已自动填入 ' + r.name + '：1 ' + curSym() + ' = ' + r.rate + ' Bs（' + (r.date || '今天') +
         '）· 来源 <a href="https://tasabcvhoy.com/" target="_blank" rel="noopener">Tasa BCV Hoy</a>，也可以自己改';
     }
+    refreshLabels();
   }
   applyRate(); // 先填备用汇率，拿到最新的再覆盖
   fetch('https://tasabcvhoy.com/wp-json/tasa/v1/latest')
     .then(function (res) { return res.json(); })
     .then(function (d) { if (d.rates) { rates = d.rates; applyRate(); } })
     .catch(function () { /* 获取失败就保留备用汇率 */ });
-  document.querySelectorAll('.chip').forEach(function (chip) {
+  document.querySelectorAll('.chip[data-src]').forEach(function (chip) {
     chip.onclick = function () {
-      document.querySelectorAll('.chip').forEach(function (c) { c.classList.remove('on'); });
+      document.querySelectorAll('.chip[data-src]').forEach(function (c) { c.classList.remove('on'); });
       chip.classList.add('on');
       rateSrc = chip.dataset.src;
       applyRate();
@@ -196,9 +203,9 @@
     var totalBs = dir === 'usd' ? amt * rate : amt;
     var eachUsd = usd / people, eachBs = totalBs / people;
     document.getElementById('result').textContent =
-      '总共 ' + usd.toFixed(2) + ' $（' + totalBs.toFixed(2) + ' Bs），每人 ' +
-      eachUsd.toFixed(2) + ' $（' + eachBs.toFixed(2) + ' Bs）';
-    lastCalc = { usd: usd, rate: rate, people: people, totalBs: totalBs, eachBs: eachBs };
+      '总共 ' + usd.toFixed(2) + ' ' + curSym() + '（' + totalBs.toFixed(2) + ' Bs），每人 ' +
+      eachUsd.toFixed(2) + ' ' + curSym() + '（' + eachBs.toFixed(2) + ' Bs）';
+    lastCalc = { usd: usd, sym: curSym(), rate: rate, people: people, totalBs: totalBs, eachBs: eachBs };
     localStorage.setItem('ves-usd-split-lastcalc', JSON.stringify(lastCalc));
     renderPay();
   };
@@ -282,7 +289,7 @@
     rows.forEach(function (r, i) {
       sumUsd += r.usd; sumBs += r.totalBs;
       var li = document.createElement('li');
-      li.innerHTML = '<div><div>' + r.usd.toFixed(2) + ' $ ÷ ' + r.people + ' 人</div>' +
+      li.innerHTML = '<div><div>' + r.usd.toFixed(2) + ' ' + (r.sym || '$') + ' ÷ ' + r.people + ' 人</div>' +
         '<div class="meta">' + r.date + ' · 汇率 ' + r.rate + ' · 每人 ' + r.eachBs.toFixed(2) + ' Bs</div></div>' +
         '<div class="amt">' + r.totalBs.toFixed(2) + ' Bs</div>';
       var del = document.createElement('button');
