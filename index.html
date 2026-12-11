@@ -158,6 +158,7 @@
   <p id="total"></p>
   <ul id="list"></ul>
   <p class="empty" id="empty">还没有记录</p>
+  <button class="ghost" id="exportBtn">📋 复制全部记录</button>
   </section>
 </main>
 
@@ -170,11 +171,11 @@
     zh: { sub:'汇率自动填，算完还能记谁 Pago Móvil 转了多少', tabCalc:'换算分账', tabLedger:'收款记账',
       people:'几个人分', calc:'算一下', clear:'清空', save:'＋ 把这笔记进记账本',
       payWipe:'重置收款', payName:'谁转的', payAmt:'转了多少 Bs', payAdd:'记上',
-      ledger:'记账本', wipe:'全部清空', empty:'还没有记录', amtUsd:'总金额（美元 $）', amtEur:'总金额（欧元 €）', amtBs:'总金额（Bs）', title:'VES/USD 换算 + AA 分账', h1:'VES/USD 换算 <span class="accent">+ AA 分账</span>', copy:'📋 复制催款消息（西班牙语）', copied:'✓ 已复制，去粘贴发送吧', datos:'我的 Pago Móvil datos（填一次，催款消息自动带上）', bank:'银行，如 Banesco', phone:'手机号 04xx', cedula:'Cédula，如 V-12345678', payTitle:'Pago Móvil 收款', ex20:'例如 20', ex5000:'例如 5000', ex4:'例如 4', ratePh:'正在自动获取…', rateLabel:'汇率（1 {s} = 多少 Bs）', rateNote:'已自动填入 {n}：1 {s} = {r} Bs（{d}）· 来源 <a href="https://tasabcvhoy.com/" target="_blank" rel="noopener">Tasa BCV Hoy</a>，也可以自己改', today:'今天', warnPeople:'人数至少填 1 哦', warnAmt:'金额和汇率也要填好哦', total:'总共', each:'每人', approx:'约', perPerson:'/ 人', paidFull:'已付清 ✓', short:'还差', over:'多付了', noName:'没写名字', warnPay:'转账金额要填好哦', confirmPayWipe:'重置收款记录吗？', confirmWipe:'确定把记账本全部清空吗？', due:'应收', collected:'已收', transfers:'笔转账 / 共', peopleUnit:'人', left:'还差', overCollected:'多收了', doneAll:'收齐了 ✓', noCollection:'还没有开始收款的账：先在换算页算一笔，点记账后这里才显示应收', recorded:'已记', recorded2:'笔转账，共', rateWord:'汇率', ledgerTotal:'共', ledgerEntries:'笔，合计', firstCalc:'先算一笔，再记下来哦', firstCalcCopy:'先算一笔，再复制催款消息哦', copyPrompt:'复制这段消息：', manualTitle:'＋ 单独记一笔', manualNote:'备注，如 午饭/打车', manualAmt:'金额 Bs', manualAdd:'记下这笔', manualWarn:'金额要填好哦' },
+      ledger:'记账本', wipe:'全部清空', empty:'还没有记录', amtUsd:'总金额（美元 $）', amtEur:'总金额（欧元 €）', amtBs:'总金额（Bs）', title:'VES/USD 换算 + AA 分账', h1:'VES/USD 换算 <span class="accent">+ AA 分账</span>', copy:'📋 复制催款消息（西班牙语）', copied:'✓ 已复制，去粘贴发送吧', datos:'我的 Pago Móvil datos（填一次，催款消息自动带上）', bank:'银行，如 Banesco', phone:'手机号 04xx', cedula:'Cédula，如 V-12345678', payTitle:'Pago Móvil 收款', ex20:'例如 20', ex5000:'例如 5000', ex4:'例如 4', ratePh:'正在自动获取…', rateLabel:'汇率（1 {s} = 多少 Bs）', rateNote:'已自动填入 {n}：1 {s} = {r} Bs（{d}）· 来源 <a href="https://tasabcvhoy.com/" target="_blank" rel="noopener">Tasa BCV Hoy</a>，也可以自己改', today:'今天', warnPeople:'人数至少填 1 哦', warnAmt:'金额和汇率也要填好哦', total:'总共', each:'每人', approx:'约', perPerson:'/ 人', paidFull:'已付清 ✓', short:'还差', over:'多付了', noName:'没写名字', warnPay:'转账金额要填好哦', confirmPayWipe:'重置收款记录吗？', confirmWipe:'确定把记账本全部清空吗？', due:'应收', collected:'已收', transfers:'笔转账 / 共', peopleUnit:'人', left:'还差', overCollected:'多收了', doneAll:'收齐了 ✓', noCollection:'还没有开始收款的账：先在换算页算一笔，点记账后这里才显示应收', recorded:'已记', recorded2:'笔转账，共', rateWord:'汇率', ledgerTotal:'共', ledgerEntries:'笔，合计', firstCalc:'先算一笔，再记下来哦', firstCalcCopy:'先算一笔，再复制催款消息哦', copyPrompt:'复制这段消息：', manualTitle:'＋ 单独记一笔', manualNote:'备注，如 午饭/打车', manualAmt:'金额 Bs', manualAdd:'记下这笔', manualWarn:'金额要填好哦', exportBtn:'📋 复制全部记录', exported:'✓ 已复制', exportEmpty:'还没有记录可导出', exportHead:'记账本导出', exportTotal:'合计' },
     es: { sub:'Tasa automática y control de pagos por Pago Móvil', tabCalc:'Convertir', tabLedger:'Cobros',
       people:'¿Entre cuántos?', calc:'Calcular', clear:'Limpiar', save:'＋ Guardar en el registro',
       payWipe:'Reiniciar cobros', payName:'¿Quién pagó?', payAmt:'Monto en Bs', payAdd:'Registrar',
-      ledger:'Registro', wipe:'Borrar todo', empty:'Sin registros todavía', amtUsd:'Monto total ($)', amtEur:'Monto total (€)', amtBs:'Monto total (Bs)', title:'VES/USD + cuentas claras', h1:'VES/USD <span class="accent">+ cuentas claras</span>', copy:'📋 Copiar mensaje de cobro', copied:'✓ Copiado, pégalo y envíalo', datos:'Mis datos de Pago Móvil (una vez y se incluyen solos)', bank:'Banco, ej. Banesco', phone:'Teléfono 04xx', cedula:'Cédula, ej. V-12345678', payTitle:'Cobros Pago Móvil', ex20:'Ej. 20', ex5000:'Ej. 5000', ex4:'Ej. 4', ratePh:'Cargando tasa…', rateLabel:'Tasa (1 {s} = cuántos Bs)', rateNote:'Tasa automática {n}: 1 {s} = {r} Bs ({d}) · Fuente <a href="https://tasabcvhoy.com/" target="_blank" rel="noopener">Tasa BCV Hoy</a>, puedes cambiarla', today:'hoy', warnPeople:'Pon al menos 1 persona', warnAmt:'Completa el monto y la tasa', total:'Total', each:'Cada uno', approx:'≈', perPerson:'/ persona', paidFull:'Pagó completo ✓', short:'Faltan', over:'Pagó de más', noName:'Sin nombre', warnPay:'Completa el monto del pago', confirmPayWipe:'¿Reiniciar los cobros?', confirmWipe:'¿Borrar todo el registro?', due:'Por cobrar', collected:'Cobrado', transfers:'pagos /', peopleUnit:'personas', left:'Faltan', overCollected:'Sobran', doneAll:'¡Completo! ✓', noCollection:'Sin cobro activo: calcula algo y guárdalo para ver el monto por cobrar', recorded:'Registrados', recorded2:'pagos, total', rateWord:'tasa', ledgerTotal:'', ledgerEntries:'registros, total', firstCalc:'Calcula algo primero', firstCalcCopy:'Calcula algo primero', copyPrompt:'Copia este mensaje:', manualTitle:'＋ Anotar un gasto', manualNote:'Nota, ej. almuerzo/taxi', manualAmt:'Monto Bs', manualAdd:'Guardar', manualWarn:'Completa el monto' }
+      ledger:'Registro', wipe:'Borrar todo', empty:'Sin registros todavía', amtUsd:'Monto total ($)', amtEur:'Monto total (€)', amtBs:'Monto total (Bs)', title:'VES/USD + cuentas claras', h1:'VES/USD <span class="accent">+ cuentas claras</span>', copy:'📋 Copiar mensaje de cobro', copied:'✓ Copiado, pégalo y envíalo', datos:'Mis datos de Pago Móvil (una vez y se incluyen solos)', bank:'Banco, ej. Banesco', phone:'Teléfono 04xx', cedula:'Cédula, ej. V-12345678', payTitle:'Cobros Pago Móvil', ex20:'Ej. 20', ex5000:'Ej. 5000', ex4:'Ej. 4', ratePh:'Cargando tasa…', rateLabel:'Tasa (1 {s} = cuántos Bs)', rateNote:'Tasa automática {n}: 1 {s} = {r} Bs ({d}) · Fuente <a href="https://tasabcvhoy.com/" target="_blank" rel="noopener">Tasa BCV Hoy</a>, puedes cambiarla', today:'hoy', warnPeople:'Pon al menos 1 persona', warnAmt:'Completa el monto y la tasa', total:'Total', each:'Cada uno', approx:'≈', perPerson:'/ persona', paidFull:'Pagó completo ✓', short:'Faltan', over:'Pagó de más', noName:'Sin nombre', warnPay:'Completa el monto del pago', confirmPayWipe:'¿Reiniciar los cobros?', confirmWipe:'¿Borrar todo el registro?', due:'Por cobrar', collected:'Cobrado', transfers:'pagos /', peopleUnit:'personas', left:'Faltan', overCollected:'Sobran', doneAll:'¡Completo! ✓', noCollection:'Sin cobro activo: calcula algo y guárdalo para ver el monto por cobrar', recorded:'Registrados', recorded2:'pagos, total', rateWord:'tasa', ledgerTotal:'', ledgerEntries:'registros, total', firstCalc:'Calcula algo primero', firstCalcCopy:'Calcula algo primero', copyPrompt:'Copia este mensaje:', manualTitle:'＋ Anotar un gasto', manualNote:'Nota, ej. almuerzo/taxi', manualAmt:'Monto Bs', manualAdd:'Guardar', manualWarn:'Completa el monto', exportBtn:'📋 Copiar todo el registro', exported:'✓ Copiado', exportEmpty:'Sin registros para exportar', exportHead:'Registro', exportTotal:'Total' }
   };
   function applyLang() {
     var s = STR[lang];
@@ -208,6 +209,7 @@
     document.getElementById('manualNote').placeholder = s.manualNote;
     document.getElementById('manualAmt').placeholder = s.manualAmt;
     document.getElementById('manualAdd').textContent = s.manualAdd;
+    document.getElementById('exportBtn').textContent = s.exportBtn;
     if (typeof refreshLabels === 'function') refreshLabels();
   }
   document.getElementById('langBtn').onclick = function () {
@@ -461,6 +463,29 @@
     storeLedger(rows); renderLedger();
     document.getElementById('manualNote').value = '';
     document.getElementById('manualAmt').value = '';
+  };
+
+  document.getElementById('exportBtn').onclick = function () {
+    var rows = loadLedger();
+    if (!rows.length) { alert(STR[lang].exportEmpty); return; }
+    var lines = [STR[lang].exportHead], sum = 0;
+    rows.forEach(function (r) {
+      sum += r.totalBs;
+      lines.push(r.note !== undefined
+        ? r.date + ' · ' + r.note + ' · ' + r.totalBs.toFixed(2) + ' Bs'
+        : r.date + ' · ' + r.usd.toFixed(2) + ' ' + (r.sym || '$') + ' ÷ ' + r.people +
+          ' · ' + r.totalBs.toFixed(2) + ' Bs');
+    });
+    lines.push(STR[lang].exportTotal + ': ' + sum.toFixed(2) + ' Bs');
+    var text = lines.join('\n');
+    function done() {
+      var b = document.getElementById('exportBtn');
+      b.textContent = STR[lang].exported;
+      setTimeout(function () { b.textContent = STR[lang].exportBtn; }, 2000);
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(done).catch(function () { prompt(STR[lang].copyPrompt, text); });
+    } else { prompt(STR[lang].copyPrompt, text); }
   };
   applyLang();
   renderPay();
