@@ -130,7 +130,12 @@
 
 <script>
   var lastCalc = null;
-  var rates = {};       // 自动汇率：bcv_usd / paralelo / promedio
+  // 备用汇率（2026-12-11 查的）：自动获取失败时先用这个，不至于空着
+  var rates = {
+    bcv_usd:  { name: 'Dólar BCV',      rate: 939.3233,  date: '2026-12-11' },
+    paralelo: { name: 'Dólar paralelo', rate: 1092.2809, date: '2026-12-11' },
+    promedio: { name: 'Dólar promedio', rate: 1015.1242, date: '2026-12-11' }
+  };
   var rateSrc = 'bcv_usd';
   var dir = 'usd';      // usd = 金额填美元；bs = 金额填 Bs 反算美元
 
@@ -156,12 +161,11 @@
         '）· 来源 <a href="https://tasabcvhoy.com/" target="_blank" rel="noopener">Tasa BCV Hoy</a>，也可以自己改';
     }
   }
+  applyRate(); // 先填备用汇率，拿到最新的再覆盖
   fetch('https://tasabcvhoy.com/wp-json/tasa/v1/latest')
     .then(function (res) { return res.json(); })
-    .then(function (d) { rates = d.rates || {}; applyRate(); })
-    .catch(function () {
-      document.getElementById('rate').placeholder = '自动获取失败，手动填汇率';
-    });
+    .then(function (d) { if (d.rates) { rates = d.rates; applyRate(); } })
+    .catch(function () { /* 获取失败就保留备用汇率 */ });
   document.querySelectorAll('.chip').forEach(function (chip) {
     chip.onclick = function () {
       document.querySelectorAll('.chip').forEach(function (c) { c.classList.remove('on'); });
