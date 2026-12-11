@@ -77,6 +77,13 @@
   .empty { margin-top: 14px; font-size: 13px; color: #5b6884; text-align: center; }
   #total { margin-top: 8px; font-size: 13px; color: #93a0bd; }
   #total b { color: #fde68a; }
+  .tabs { display: flex; gap: 6px; margin-top: 20px; background: #0d1222;
+    border: 1px solid #26304d; border-radius: 14px; padding: 5px; }
+  .tab { flex: 1; font-size: 16px; font-weight: 700; padding: 11px 0;
+    background: transparent; color: #93a0bd; border-radius: 10px; }
+  .tab.on { background: #f59e0b; color: #231300; }
+  .page { display: none; }
+  .page.on { display: block; }
 </style>
 </head>
 <body>
@@ -84,6 +91,12 @@
   <h1>VES/USD 换算 <span class="accent">+ AA 分账</span></h1>
   <p class="sub">汇率自动填，算完还能记谁 Pago Móvil 转了多少</p>
 
+  <div class="tabs">
+    <button class="tab on" id="tabCalc">换算分账</button>
+    <button class="tab" id="tabLedger">收款记账</button>
+  </div>
+
+  <section class="page on" id="pageCalc">
   <div class="chips" style="margin-top:20px">
     <button class="chip on" id="dirUsd">$ → Bs</button>
     <button class="chip" id="dirBs">Bs → $</button>
@@ -112,8 +125,10 @@
   </div>
   <p id="result"></p>
   <button class="ghost" id="save">＋ 把这笔记进记账本</button>
+  </section>
 
-  <div class="sec-head"><h2>Pago Móvil 收款</h2><button class="mini" id="payWipe">重置收款</button></div>
+  <section class="page" id="pageLedger">
+  <div class="sec-head" style="border-top:0;margin-top:8px"><h2>Pago Móvil 收款</h2><button class="mini" id="payWipe">重置收款</button></div>
   <div class="pay-form">
     <input id="payName" type="text" placeholder="谁转的">
     <input id="payAmt" type="number" min="0" step="0.01" inputmode="decimal" placeholder="转了多少 Bs">
@@ -127,9 +142,20 @@
   <p id="total"></p>
   <ul id="list"></ul>
   <p class="empty" id="empty">还没有记录</p>
+  </section>
 </main>
 
 <script>
+  // ===== 两个页面切换 =====
+  function showPage(which) {
+    document.getElementById('pageCalc').classList.toggle('on', which === 'calc');
+    document.getElementById('pageLedger').classList.toggle('on', which === 'ledger');
+    document.getElementById('tabCalc').classList.toggle('on', which === 'calc');
+    document.getElementById('tabLedger').classList.toggle('on', which === 'ledger');
+  }
+  document.getElementById('tabCalc').onclick = function () { showPage('calc'); };
+  document.getElementById('tabLedger').onclick = function () { showPage('ledger'); };
+
   var lastCalc = null;
   // 备用汇率（2026-12-11 查的）：自动获取失败时先用这个，不至于空着
   var rates = {
@@ -308,7 +334,7 @@
       String(now.getHours()).padStart(2, '0') + ':' + String(now.getMinutes()).padStart(2, '0');
     var rows = loadLedger();
     rows.unshift(Object.assign({ date: date }, lastCalc));
-    storeLedger(rows); renderLedger();
+    storeLedger(rows); renderLedger(); showPage('ledger');
   };
   document.getElementById('wipe').onclick = function () {
     if (confirm('确定把记账本全部清空吗？')) { storeLedger([]); renderLedger(); }
