@@ -89,9 +89,10 @@
 <body>
 <main class="card">
   <h1>VES/USD 换算 <span class="accent">+ AA 分账</span></h1>
-  <p class="sub">汇率自动填，算完还能记谁 Pago Móvil 转了多少</p>
+  <p class="sub" id="sub">汇率自动填，算完还能记谁 Pago Móvil 转了多少</p>
 
-  <div class="tabs">
+  <button class="mini" id="langBtn" style="float:right;margin-top:6px">ES</button>
+  <div class="tabs" style="clear:both">
     <button class="tab on" id="tabCalc">换算分账</button>
     <button class="tab" id="tabLedger">收款记账</button>
   </div>
@@ -115,7 +116,7 @@
   </div>
   <p class="rate-note" id="rateNote">汇率来源：<a href="https://tasabcvhoy.com/" target="_blank" rel="noopener">Tasa BCV Hoy</a>，也可以自己改</p>
 
-  <label>几个人分
+  <label><span id="peopleLabel">几个人分</span>
     <input id="people" type="number" min="1" step="1" inputmode="numeric" placeholder="例如 4">
   </label>
 
@@ -135,10 +136,10 @@
     <button id="payAdd">记上</button>
   </div>
   <div class="bar"><i id="payBar"></i></div>
-  <p id="paySummary">先算一笔，这里会显示收了多少、还差多少</p>
+  <p id="paySummary">还没有开始收款的账</p>
   <ul id="payList"></ul>
 
-  <div class="sec-head"><h2>记账本</h2><button class="mini" id="wipe">全部清空</button></div>
+  <div class="sec-head"><h2 id="ledgerTitle">记账本</h2><button class="mini" id="wipe">全部清空</button></div>
   <p id="total"></p>
   <ul id="list"></ul>
   <p class="empty" id="empty">还没有记录</p>
@@ -146,6 +147,46 @@
 </main>
 
 <script>
+
+  // ===== 语言：按手机语言自动选中文/西班牙语，也可手动切换 =====
+  var lang = localStorage.getItem('ves-usd-split-lang') ||
+    ((navigator.language || '').toLowerCase().indexOf('es') === 0 ? 'es' : 'zh');
+  var STR = {
+    zh: { sub:'汇率自动填，算完还能记谁 Pago Móvil 转了多少', tabCalc:'换算分账', tabLedger:'收款记账',
+      people:'几个人分', calc:'算一下', clear:'清空', save:'＋ 把这笔记进记账本',
+      payWipe:'重置收款', payName:'谁转的', payAmt:'转了多少 Bs', payAdd:'记上',
+      ledger:'记账本', wipe:'全部清空', empty:'还没有记录', amtUsd:'总金额（美元 $）', amtEur:'总金额（欧元 €）', amtBs:'总金额（Bs）' },
+    es: { sub:'Tasa automática y control de pagos por Pago Móvil', tabCalc:'Convertir', tabLedger:'Cobros',
+      people:'¿Entre cuántos?', calc:'Calcular', clear:'Limpiar', save:'＋ Guardar en el registro',
+      payWipe:'Reiniciar cobros', payName:'¿Quién pagó?', payAmt:'Monto en Bs', payAdd:'Registrar',
+      ledger:'Registro', wipe:'Borrar todo', empty:'Sin registros todavía', amtUsd:'Monto total ($)', amtEur:'Monto total (€)', amtBs:'Monto total (Bs)' }
+  };
+  function applyLang() {
+    var s = STR[lang];
+    document.documentElement.lang = lang === 'es' ? 'es' : 'zh';
+    document.getElementById('sub').textContent = s.sub;
+    document.getElementById('tabCalc').textContent = s.tabCalc;
+    document.getElementById('tabLedger').textContent = s.tabLedger;
+    document.getElementById('peopleLabel').textContent = s.people;
+    document.getElementById('calc').textContent = s.calc;
+    document.getElementById('clear').textContent = s.clear;
+    document.getElementById('save').textContent = s.save;
+    document.getElementById('payWipe').textContent = s.payWipe;
+    document.getElementById('payName').placeholder = s.payName;
+    document.getElementById('payAmt').placeholder = s.payAmt;
+    document.getElementById('payAdd').textContent = s.payAdd;
+    document.getElementById('ledgerTitle').textContent = s.ledger;
+    document.getElementById('wipe').textContent = s.wipe;
+    document.getElementById('empty').textContent = s.empty;
+    document.getElementById('langBtn').textContent = lang === 'es' ? '中文' : 'ES';
+    if (typeof refreshLabels === 'function') refreshLabels();
+  }
+  document.getElementById('langBtn').onclick = function () {
+    lang = lang === 'es' ? 'zh' : 'es';
+    localStorage.setItem('ves-usd-split-lang', lang);
+    applyLang();
+  };
+
   // ===== 两个页面切换 =====
   function showPage(which) {
     document.getElementById('pageCalc').classList.toggle('on', which === 'calc');
@@ -156,7 +197,8 @@
   document.getElementById('tabCalc').onclick = function () { showPage('calc'); };
   document.getElementById('tabLedger').onclick = function () { showPage('ledger'); };
 
-  var lastCalc = null;
+  var lastCalc = null;   // 刚算出的结果（还没记账）
+  var collection = null; // 已确认开始收款的那笔，应收以它为准
   // 备用汇率（2026-12-11 查的）：自动获取失败时先用这个，不至于空着
   var rates = {
     bcv_usd:  { name: 'Dólar BCV',      rate: 939.3233,  date: '2026-12-11' },
@@ -173,7 +215,7 @@
     document.getElementById('dirUsd').textContent = curSym() + ' → Bs';
     document.getElementById('dirBs').textContent = 'Bs → ' + curSym();
     document.getElementById('amtLabel').textContent =
-      dir === 'usd' ? '总金额（' + curName() + '）' : '总金额（Bs）';
+      dir === 'usd' ? (rateSrc === 'bcv_eur' ? STR[lang].amtEur : STR[lang].amtUsd) : STR[lang].amtBs;
     document.getElementById('rateLabel').textContent =
       '汇率（1 ' + curSym() + ' = 多少 Bs）';
     document.getElementById('usd').placeholder =
@@ -235,14 +277,13 @@
       '<span class="big">每人 ' + eachBs.toFixed(2) + ' Bs</span>' +
       '<span>约 ' + eachUsd.toFixed(2) + ' ' + curSym() + ' / 人</span>';
     lastCalc = { usd: usd, sym: curSym(), rate: rate, people: people, totalBs: totalBs, eachBs: eachBs };
-    localStorage.setItem('ves-usd-split-lastcalc', JSON.stringify(lastCalc));
-    renderPay();
+    // 注意：只是算了一下，不自动变成应收；点记账后才开始收款
   };
   function warn(msg) {
     document.getElementById('result').textContent = msg;
     lastCalc = null; renderPay();
   }
-  try { lastCalc = JSON.parse(localStorage.getItem('ves-usd-split-lastcalc')); } catch (e) {}
+  try { collection = JSON.parse(localStorage.getItem('ves-usd-split-collection')); } catch (e) {}
 
   // ===== Pago Móvil 收款 =====
   var PAY_KEY = 'ves-usd-split-payments';
@@ -257,8 +298,8 @@
     rows.forEach(function (r, i) {
       paid += r.amt;
       var status = '';
-      if (lastCalc) {
-        var diff = r.amt - lastCalc.eachBs;
+      if (collection) {
+        var diff = r.amt - collection.eachBs;
         if (Math.abs(diff) < 0.01) status = '<span class="ok">已付清 ✓</span>';
         else if (diff < 0) status = '<span class="short">还差 ' + Math.abs(diff).toFixed(2) + ' Bs</span>';
         else status = '<span class="over">多付了 ' + diff.toFixed(2) + ' Bs</span>';
@@ -272,18 +313,18 @@
       li.appendChild(del); list.appendChild(li);
     });
     var bar = document.getElementById('payBar'), sum = document.getElementById('paySummary');
-    if (!lastCalc) {
+    if (!collection) {
       bar.style.width = '0';
       sum.textContent = rows.length
         ? '已记 ' + rows.length + ' 笔转账，共 ' + paid.toFixed(2) + ' Bs（先算一笔才能看还差多少）'
-        : '先算一笔，这里会显示收了多少、还差多少';
+        : '还没有开始收款的账：先在换算页算一笔，点记账后这里才显示应收';
       return;
     }
-    var left = lastCalc.totalBs - paid;
-    bar.style.width = Math.min(100, paid / lastCalc.totalBs * 100) + '%';
+    var left = collection.totalBs - paid;
+    bar.style.width = Math.min(100, paid / collection.totalBs * 100) + '%';
     sum.innerHTML =
-      '应收 <b>' + lastCalc.totalBs.toFixed(2) + ' Bs</b>（每人 ' + lastCalc.eachBs.toFixed(2) + ' Bs）<br>' +
-      '已收 <b>' + paid.toFixed(2) + ' Bs</b>，' + rows.length + ' 笔转账 / 共 ' + lastCalc.people + ' 人<br>' +
+      '应收 <b>' + collection.totalBs.toFixed(2) + ' Bs</b>（每人 ' + collection.eachBs.toFixed(2) + ' Bs）<br>' +
+      '已收 <b>' + paid.toFixed(2) + ' Bs</b>，' + rows.length + ' 笔转账 / 共 ' + collection.people + ' 人<br>' +
       (left > 0.005 ? '还差 <b>' + left.toFixed(2) + ' Bs</b>'
         : left < -0.005 ? '多收了 <b>' + Math.abs(left).toFixed(2) + ' Bs</b>'
         : '<b>收齐了 ✓</b>');
@@ -304,7 +345,7 @@
     renderPay();
   };
   document.getElementById('payWipe').onclick = function () {
-    if (confirm('重置收款记录吗？')) { storePay([]); renderPay(); }
+    if (confirm('重置收款记录吗？')) { storePay([]); collection = null; localStorage.removeItem('ves-usd-split-collection'); renderPay(); }
   };
 
   // ===== 记账本 =====
@@ -337,12 +378,16 @@
       String(now.getHours()).padStart(2, '0') + ':' + String(now.getMinutes()).padStart(2, '0');
     var rows = loadLedger();
     rows.unshift(Object.assign({ date: date }, lastCalc));
-    storeLedger(rows); renderLedger(); showPage('ledger');
+    storeLedger(rows); renderLedger();
+    collection = lastCalc;
+    localStorage.setItem('ves-usd-split-collection', JSON.stringify(collection));
+    renderPay(); showPage('ledger');
   };
   document.getElementById('wipe').onclick = function () {
     if (confirm('确定把记账本全部清空吗？')) { storeLedger([]); renderLedger(); }
   };
 
+  applyLang();
   renderPay();
   renderLedger();
 </script>
