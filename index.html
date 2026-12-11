@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#0d1222">
+<meta name="theme-color" content="#171126">
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <title>VES/USD 换算 + AA 分账</title>
@@ -20,77 +20,83 @@
   }
   .card {
     width: 100%; max-width: 440px; background: #141a2e;
-    border: 1px solid rgba(251,191,36,.28); border-radius: 20px;
+    border: 1px solid rgba(52,211,153,.28); border-radius: 20px;
     padding: 28px 24px; box-shadow: 0 24px 60px rgba(0,0,0,.55);
   }
   h1 { font-size: 22px; font-weight: 900; }
-  h1 .accent { color: #fbbf24; }
-  .sub { margin-top: 6px; font-size: 13px; color: #93a0bd; }
+  h1 .accent { color: #6ee7b7; }
+  .sub { margin-top: 6px; font-size: 13px; color: #b8a9d9; }
   label { display: block; margin-top: 18px; font-size: 13px; font-weight: 700; color: #c3cbdf; }
   input {
     margin-top: 6px; width: 100%; font: inherit; font-size: 18px;
-    padding: 12px 14px; border: 1.5px solid #26304d; border-radius: 12px;
-    background: #0d1222; color: #eef1f8; outline: none; transition: border-color .15s;
+    padding: 12px 14px; border: 1.5px solid #3a2d5c; border-radius: 12px;
+    background: #171126; color: #eef1f8; outline: none; transition: border-color .15s;
   }
-  input:focus { border-color: #fbbf24; }
-  input::placeholder { color: #5b6884; }
+  input:focus { border-color: #6ee7b7; }
+  input::placeholder { color: #8b7bb8; }
   .chips { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 10px; }
   .chip {
     font-size: 13px; font-weight: 700; padding: 10px 6px;
-    background: #0d1222; color: #93a0bd; border: 1.5px solid #26304d; border-radius: 999px; cursor: pointer;
+    background: #171126; color: #b8a9d9; border: 1.5px solid #3a2d5c; border-radius: 999px; cursor: pointer;
   }
-  .chip.on { background: rgba(251,191,36,.15); color: #fcd34d; border-color: #fbbf24; }
-  .rate-note { margin-top: 8px; font-size: 12px; color: #5b6884; }
-  .rate-note a { color: #93a0bd; }
+  .chip.on { background: rgba(52,211,153,.15); color: #a7f3d0; border-color: #6ee7b7; }
+  .rate-note { margin-top: 8px; font-size: 12px; color: #8b7bb8; }
+  .rate-note a { color: #b8a9d9; }
   .row { display: flex; gap: 10px; margin-top: 22px; }
   button { flex: 1; font: inherit; font-size: 17px; font-weight: 700; padding: 13px 0;
     border: 0; border-radius: 12px; cursor: pointer; transition: transform .08s, opacity .15s; }
   button:active { transform: scale(.97); }
-  #calc { background: #f59e0b; color: #231300; }
-  #clear { flex: 0 0 84px; background: #1e2742; color: #c3cbdf; }
+  #calc { background: #34d399; color: #06281c; }
+  #clear { flex: 0 0 84px; background: #2a1f45; color: #c3cbdf; }
   #result {
-    margin-top: 20px; padding: 18px 16px; background: rgba(251,191,36,.1);
-    border: 1px solid rgba(251,191,36,.35); border-radius: 14px;
+    margin-top: 20px; padding: 18px 16px; background: rgba(52,211,153,.1);
+    border: 1px solid rgba(52,211,153,.35); border-radius: 14px;
     font-size: 15px; color: #c3cbdf; text-align: center; min-height: 56px; line-height: 1.5;
     display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
   }
-  #result .big { font-size: 24px; font-weight: 900; color: #fde68a; }
-  #result:empty::before { content: "结果会显示在这里"; font-size: 14px; font-weight: 400; color: #5b6884; }
-  .ghost { width: 100%; margin-top: 12px; background: transparent; color: #fbbf24;
-    border: 1.5px dashed rgba(251,191,36,.5); font-size: 15px; padding: 11px 0; }
+  #result .big { font-size: 24px; font-weight: 900; color: #d1fae5; }
+  #result:empty::before { content: "结果会显示在这里"; font-size: 14px; font-weight: 400; color: #8b7bb8; }
+  .ghost { width: 100%; margin-top: 12px; background: transparent; color: #6ee7b7;
+    border: 1.5px dashed rgba(52,211,153,.5); font-size: 15px; padding: 11px 0; }
   .sec-head { display: flex; justify-content: space-between; align-items: baseline;
-    margin-top: 28px; padding-top: 20px; border-top: 1px solid #26304d; }
+    margin-top: 28px; padding-top: 20px; border-top: 1px solid #3a2d5c; }
   .sec-head h2 { font-size: 16px; font-weight: 900; }
-  .mini { flex: none; background: none; color: #93a0bd; font-size: 13px; font-weight: 400; padding: 4px 0; }
+  .mini { flex: none; background: none; color: #b8a9d9; font-size: 13px; font-weight: 400; padding: 4px 0; }
   .pay-form { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 14px; }
   .pay-form input { margin-top: 0; font-size: 15px; padding: 12px; min-width: 0; }
-  #payAdd { grid-column: 1 / -1; font-size: 15px; padding: 12px 0; background: #f59e0b; color: #231300; }
-  .bar { height: 10px; margin-top: 16px; background: #0d1222; border-radius: 999px; overflow: hidden; }
-  .bar i { display: block; height: 100%; width: 0; background: linear-gradient(90deg,#f59e0b,#fbbf24); transition: width .3s; }
-  #paySummary { margin-top: 10px; font-size: 13px; color: #93a0bd; line-height: 1.7; }
-  #paySummary b { color: #fde68a; }
+  #payAdd { grid-column: 1 / -1; font-size: 15px; padding: 12px 0; background: #34d399; color: #06281c; }
+  .bar { height: 10px; margin-top: 16px; background: #171126; border-radius: 999px; overflow: hidden; }
+  .bar i { display: block; height: 100%; width: 0; background: linear-gradient(90deg,#34d399,#6ee7b7); transition: width .3s; }
+  #paySummary { margin-top: 10px; font-size: 13px; color: #b8a9d9; line-height: 1.7; }
+  #paySummary b { color: #d1fae5; }
   ul { list-style: none; margin-top: 10px; }
   li { display: flex; justify-content: space-between; align-items: center; gap: 10px;
-    padding: 12px 14px; margin-top: 8px; background: #0d1222;
-    border: 1px solid #1e2742; border-radius: 12px; font-size: 14px; }
-  li .meta { color: #93a0bd; font-size: 12px; margin-top: 2px; }
-  li .ok { color: #4ade80; } li .short { color: #f87171; } li .over { color: #fcd34d; }
-  li .amt { font-weight: 700; color: #fde68a; white-space: nowrap; }
-  li .del { flex: none; background: none; color: #5b6884; font-size: 16px; padding: 4px 2px; }
-  .empty { margin-top: 14px; font-size: 13px; color: #5b6884; text-align: center; }
-  #total { margin-top: 8px; font-size: 13px; color: #93a0bd; }
-  #total b { color: #fde68a; }
-  .tabs { display: flex; gap: 6px; margin-top: 20px; background: #0d1222;
-    border: 1px solid #26304d; border-radius: 14px; padding: 5px; }
+    padding: 12px 14px; margin-top: 8px; background: #171126;
+    border: 1px solid #2a1f45; border-radius: 12px; font-size: 14px; }
+  li .meta { color: #b8a9d9; font-size: 12px; margin-top: 2px; }
+  li .ok { color: #4ade80; } li .short { color: #f87171; } li .over { color: #a7f3d0; }
+  li .amt { font-weight: 700; color: #d1fae5; white-space: nowrap; }
+  li .del { flex: none; background: none; color: #8b7bb8; font-size: 16px; padding: 4px 2px; }
+  .empty { margin-top: 14px; font-size: 13px; color: #8b7bb8; text-align: center; }
+  #total { margin-top: 8px; font-size: 13px; color: #b8a9d9; }
+  #total b { color: #d1fae5; }
+  .tabs { display: flex; gap: 6px; margin-top: 20px; background: #171126;
+    border: 1px solid #3a2d5c; border-radius: 14px; padding: 5px; }
   .tab { flex: 1; font-size: 16px; font-weight: 700; padding: 11px 0;
-    background: transparent; color: #93a0bd; border-radius: 10px; }
-  .tab.on { background: #f59e0b; color: #231300; }
+    background: transparent; color: #b8a9d9; border-radius: 10px; }
+  .tab.on { background: #34d399; color: #06281c; }
   .page { display: none; }
   .page.on { display: block; }
+  .card { position: relative; overflow: hidden; }
+  .cat { position: absolute; top: 14px; right: 18px; font-size: 34px; animation: bob 2.4s ease-in-out infinite; }
+  .paws { position: absolute; bottom: 10px; right: 14px; font-size: 13px; opacity: .35; letter-spacing: 6px; transform: rotate(-12deg); }
+  @keyframes bob { 0%,100% { transform: translateY(0) rotate(-3deg); } 50% { transform: translateY(-6px) rotate(3deg); } }
 </style>
 </head>
 <body>
 <main class="card">
+  <div class="paws" aria-hidden="true">🐾 🐾 🐾</div>
+  <div class="cat" aria-hidden="true">🐱</div>
   <h1 id="h1">VES/USD 换算 <span class="accent">+ AA 分账</span></h1>
   <p class="sub" id="sub">汇率自动填，算完还能记谁 Pago Móvil 转了多少</p>
 
@@ -139,7 +145,7 @@
   <button class="ghost" id="save">＋ 把这笔记进记账本</button>
   <button class="ghost" id="copyMsg">📋 复制催款消息（西班牙语）</button>
   <details style="margin-top:14px">
-    <summary style="font-size:13px;color:#93a0bd;cursor:pointer" id="datosTitle">我的 Pago Móvil datos（填一次，催款消息自动带上）</summary>
+    <summary style="font-size:13px;color:#b8a9d9;cursor:pointer" id="datosTitle">我的 Pago Móvil datos（填一次，催款消息自动带上）</summary>
     <div class="pay-form">
       <input id="myBank" type="text" placeholder="银行，如 Banesco">
       <input id="myPhone" type="tel" placeholder="手机号 04xx">
@@ -308,7 +314,7 @@
 
   // ===== 计算 =====
   document.getElementById('clear').onclick = function () {
-    ['usd','rate','people'].forEach(function (id) { document.getElementById(id).value = ''; });
+    ['usd','people'].forEach(function (id) { document.getElementById(id).value = ''; });
     document.getElementById('result').textContent = '';
     lastCalc = null; renderPay();
   };
